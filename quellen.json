@@ -1,0 +1,226 @@
+{
+  "de": {
+    "ausgabe": "Luther 1912",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/details.php?id=deu1912",
+    "quelle": "https://github.com/seven1m/open-bibles/blob/master/deu-luther1912.osis.xml",
+    "datei": "losungen.js",
+    "sha256": "9374f6517193870fcade852e448757cb0c78fb6fd7bda4c29a66f252724ae116"
+  },
+  "ar": {
+    "ausgabe": "الكتاب المقدس باللغة العربية، فان دايك",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/arb-vd/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/arb_vdv/complete.simple.json",
+    "datei": "texte/ar.js",
+    "sha256": "a17460d11d6f2cee01203d4ebd85c637cfe40bb378f384bbd1804a1c099fd9d9"
+  },
+  "my": {
+    "ausgabe": "မြန်မာကျမ်းစာ",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/myajvb/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/mya_jvb/complete.simple.json",
+    "datei": "texte/my.js",
+    "sha256": "3aad6b725547e140a56a0334ff6a586af7da9898008f598e7ea639b5e2d0e37d"
+  },
+  "zh": {
+    "ausgabe": "新标点和合本",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/cmn-cu89s/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/cmn_cu1/complete.simple.json",
+    "datei": "texte/zh.js",
+    "sha256": "343eb6b6d05ed28479f8159cf7c8b47e9b5490891f3fd158406c57bd1e93e907"
+  },
+  "da": {
+    "ausgabe": "Danish",
+    "lizenz": "Public Domain",
+    "nachweis": "https://github.com/seven1m/open-bibles/blob/master/README.md",
+    "quelle": "https://api.getbible.net/v2/danish.json",
+    "datei": "texte/da.js",
+    "sha256": "c621bb6296412c3bf349fe7665f6aa8e71cddf465c544e917b22e06b40c1426b"
+  },
+  "en": {
+    "ausgabe": "World English Bible Classic",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/eng-web/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/eng_web/complete.simple.json",
+    "datei": "texte/en.js",
+    "sha256": "388e379c908f740d491dd0186ed5f1299ed423bc69f7976b9648db7ae3484810"
+  },
+  "fa": {
+    "ausgabe": "ترجمه قدیم",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/pesOPV/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/pes_pbs/complete.simple.json",
+    "datei": "texte/fa.js",
+    "sha256": "fdcdfefe523815e637007ef8de8117fd114a6d1d4c1cfe596e009df4b7bc5e04"
+  },
+  "fi": {
+    "ausgabe": "Raamattu",
+    "lizenz": "Public Domain",
+    "nachweis": "https://github.com/amikael/HELFI/blob/master/LICENSES.md",
+    "quelle": "https://bible.helloao.org/api/fin_wp/complete.simple.json",
+    "datei": "texte/fi.js",
+    "sha256": "a713eb620d90204ca1267c51a90e2ec74a2a428dc1a2cb436dc8e29c6ed51760"
+  },
+  "fr": {
+    "ausgabe": "Louis Segond 1910",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/fraLSG/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/fra_lsg/complete.simple.json",
+    "datei": "texte/fr.js",
+    "sha256": "4fb9bc8675fc394398342a6190708e854eda3e0974c8e279262bc38939eb6c49"
+  },
+  "it": {
+    "ausgabe": "Riveduta Bibbia 1927",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/ita1927/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/ita_riv/complete.simple.json",
+    "datei": "texte/it.js",
+    "sha256": "c3193230b57644557572294894f65d8d9e329478fced9aeb7c94b23bea52beb1"
+  },
+  "ja": {
+    "ausgabe": "口語訳",
+    "lizenz": "Public Domain",
+    "nachweis": "https://www.crosswire.org/sword/copyright/ModInfoCopyright.jsp?modName=JapKougo",
+    "quelle": "https://bible.helloao.org/api/jpn_kou/complete.simple.json",
+    "datei": "texte/ja.js",
+    "sha256": "98b4868497aa4327595c7f22058ee0005f57e152f542a7679079d3a3eb98ab92"
+  },
+  "lv": {
+    "ausgabe": "Glika Bībele",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ftp.crosswire.org/sword/modules/ModInfo.jsp?modName=LvGluck8",
+    "quelle": "https://github.com/scrollmapper/bible_databases/blob/master/formats/json/LvGluck8.json",
+    "datei": "texte/lv.js",
+    "sha256": "e19180854c2388f1430db7efab3e3e5599923a427a987771cb25183ae8269e0e"
+  },
+  "nl": {
+    "ausgabe": "OpenVertaling",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/nldov/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/nld_ov/complete.simple.json",
+    "datei": "texte/nl.js",
+    "sha256": "0fd62e6543b01429bd41ea9241e90c58d55b5ecf81793da214f84548dfbd7e92"
+  },
+  "pl": {
+    "ausgabe": "Biblia Gdańska",
+    "lizenz": "Public Domain",
+    "nachweis": "https://www.crosswire.org/sword/copyright/ModInfoCopyright.jsp?modName=PolGdanska",
+    "quelle": "https://bible.helloao.org/api/pol_wp/complete.simple.json",
+    "datei": "texte/pl.js",
+    "sha256": "5ae7a769a00218609eaf4609c51bc61e1448b982536f95459cf17709973d9716"
+  },
+  "pt": {
+    "ausgabe": "Bíblia Portuguesa Mundial",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/porbrbsl/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/por_bsl/complete.simple.json",
+    "datei": "texte/pt.js",
+    "sha256": "45555d96ab7ecf4b72162477ad42d606001ed74a7054a224b9bfe2c3df756aae"
+  },
+  "ru": {
+    "ausgabe": "Синодальный перевод",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/russyn/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/rus_syn/complete.simple.json",
+    "datei": "texte/ru.js",
+    "sha256": "fa9fc342b8a7b3056ada2bfe8a96caa26d3b543f328f068ca9a175d6124772d7"
+  },
+  "sv": {
+    "ausgabe": "Bibeln 1917",
+    "lizenz": "Public Domain",
+    "nachweis": "https://www.crosswire.org/sword/modules/ModInfo.jsp?modName=Swe1917",
+    "quelle": "https://bible.helloao.org/api/swe_wp/complete.simple.json",
+    "datei": "texte/sv.js",
+    "sha256": "025a983e3456cad2dc265c0723853e4edef910476f9444d8c6605e14d8d3b38c"
+  },
+  "es": {
+    "ausgabe": "Santa Biblia — Reina Valera 1909",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/spaRV1909/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/spa_r09/complete.simple.json",
+    "datei": "texte/es.js",
+    "sha256": "6a437e9ab7084914d26364f5a80eef0bc694942e3a8ace222e200aaada0a4baf"
+  },
+  "cs": {
+    "ausgabe": "Bible Kralická 1613",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/ces1613/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/ces_bkr/complete.simple.json",
+    "datei": "texte/cs.js",
+    "sha256": "268667f8520b835098226e93b937b5e10332c16bcd2cbe312dc36d475b822ccf"
+  },
+  "hu": {
+    "ausgabe": "Károli Biblia",
+    "lizenz": "Public Domain",
+    "nachweis": "https://github.com/seven1m/open-bibles/blob/master/README.md",
+    "quelle": "https://bible.helloao.org/api/hun_wp/complete.simple.json",
+    "datei": "texte/hu.js",
+    "sha256": "cfc76a20c2960b20dabadc568b0ba69d987ab5a8e95e7a403a23b4da7aec828e"
+  },
+  "uk": {
+    "ausgabe": "Біблія в пер. П.Куліша та І.Пулюя, 1905",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/ukr1871/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/ukr_pan/complete.simple.json",
+    "datei": "texte/uk.js",
+    "sha256": "e16fb956e42ca40ed83ef9a41113eb88f6e178af7707997ff109a5af87995a6a"
+  },
+  "he": {
+    "ausgabe": "Westminster Leningrad Codex",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/hebwlc/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/heb_wlc/complete.simple.json",
+    "datei": "texte/he.js",
+    "sha256": "9f392e98ff5ecc172e1bebf08f345851007c930e1b213fa36aded326457298b9"
+  },
+  "th": {
+    "ausgabe": "พระคัมภีร์แห่งเสรีภาพ",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/thafb/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/tha_fbe/complete.simple.json",
+    "datei": "texte/th.js",
+    "sha256": "49acf8e4559756fda6d365fba80f2290e60450dcb0f26bdb54eb267b5dd2aef8"
+  },
+  "mg": {
+    "ausgabe": "Baiboly Malagasy (1865)",
+    "lizenz": "Public Domain",
+    "nachweis": "https://api.getbible.net/v2/translations.json",
+    "quelle": "https://api.getbible.net/v2/mg1865.json",
+    "datei": "texte/mg.js",
+    "sha256": "b1479c95dc1ce5ca7c3e4abbdf66179531622717cc8635eff7eefcaabb8b046d"
+  },
+  "no": {
+    "ausgabe": "Bibelen 1930",
+    "lizenz": "Public Domain",
+    "nachweis": "https://github.com/seven1m/open-bibles/blob/master/README.md",
+    "quelle": "https://bible.helloao.org/api/nob_wp/complete.simple.json",
+    "datei": "texte/no.js",
+    "sha256": "5b3af75a19cb7160b8fbcb0f3af16577fae6b034253a38076eebab69e8659064"
+  },
+  "sr": {
+    "ausgabe": "Sveto Pismo ili Biblija",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/srp1865/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/srp_dkl/complete.simple.json",
+    "datei": "texte/sr.js",
+    "sha256": "ec03d3f7aa05038ef786948edf9b5d3b4b5c57b2aaef03f64b531fc7f6bb8e60"
+  },
+  "eo": {
+    "ausgabe": "Londona Biblio",
+    "lizenz": "Public Domain",
+    "nachweis": "https://ebible.org/epo/copyright.htm",
+    "quelle": "https://bible.helloao.org/api/epo_bfb/complete.simple.json",
+    "datei": "texte/eo.js",
+    "sha256": "c9b7ec63fdc097a8917ea530649fc9db52b7bacf58ff6e28a9e034c7f9e69b1b"
+  },
+  "el": {
+    "ausgabe": "Greek Modern",
+    "lizenz": "Public Domain",
+    "nachweis": "https://api.getbible.net/v2/translations.json",
+    "quelle": "https://api.getbible.net/v2/moderngreek.json",
+    "datei": "texte/el.js",
+    "sha256": "c6424e6484cd0bddfa594acb42153fd36e749e8d4c09247eea8a932a83b8597a"
+  }
+}

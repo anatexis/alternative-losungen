@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alternative Losungen</title>
+  <meta name="description" content="Jeden Tag eine andere Bibelstelle. Ein unabhängiges Leseprojekt zu Versen, die in den untersuchten Herrnhuter Losungen fehlen.">
+  <link rel="icon" href="assets/zeichen.svg">
+  <link rel="stylesheet" href="stil.css">
+  <script defer src="losungen.js"></script>
+  <script defer src="kalender.js"></script>
+  <script defer src="sprachen.js"></script>
+  <script defer src="seite.js"></script>
+</head>
+<body>
+  <svg class="symbole" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pfeil" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="extern" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="buch" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5v14Q8 17 12 20q4-3 10-1.5v-14Q16 3 12 6v14"/></symbol>
+    <symbol id="kopie" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h.2"/></symbol>
+    <symbol id="teilen-icon" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H4a1 1 0 0 0-1 1v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a1 1 0 0 0-1-1h-1"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+  <div class="blatt">
+    <div class="landschaft" aria-hidden="true"></div>
+    <header>
+      <a class="marke" href="./index.html"><img src="assets/zeichen.svg" alt="" width="47" height="42">Alternative Losungen</a>
+      <nav aria-label="Hauptmenü">
+        <button id="heute">Heute</button>
+        <button id="archiv">Archiv</button>
+        <button id="info">Hintergrund</button>
+        <a class="original" href="https://www.losungen.de/" target="_blank" rel="noopener">Herrnhuter Losungen <svg><use href="#extern"/></svg></a>
+      </nav>
+      <button id="sprache" aria-haspopup="dialog" aria-controls="sprachwahl">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <span>DE</span>
+      </button>
+      <button id="modus" class="kreis" aria-label="Nachtmodus" aria-pressed="false">
+        <svg class="mond" viewBox="0 0 24 24"><path d="M20.9 14.2a9.3 9.3 0 0 1-11.1-11A9.2 9.2 0 1 0 20.9 14.2Z"/></svg>
+        <svg class="sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+    </header>
+    <main>
+      <div class="datum">
+        <button class="kreis links" id="zurueck" aria-label="Vorheriger Tag"><svg><use href="#pfeil"/></svg></button>
+        <button id="datum" aria-label="Datum auswählen">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18"/></svg>
+          <time></time>
+        </button>
+        <button class="kreis" id="weiter" aria-label="Nächster Tag"><svg><use href="#pfeil"/></svg></button>
+      </div>
+      <article aria-live="polite">
+        <div class="zitat" aria-hidden="true">“</div>
+        <h1 id="vers">Die Losung wird geladen …</h1>
+        <div id="quelle" hidden>
+          <p id="stelle"></p>
+          <button id="ausgabe" aria-haspopup="dialog"></button>
+        </div>
+      </article>
+      <div class="aktionen" hidden>
+        <a id="kapitel" target="_blank" rel="noopener"><svg><use href="#buch"/></svg>Luther 2017</a>
+        <button id="kopieren"><svg><use href="#kopie"/></svg>Kopieren</button>
+        <button id="teilen"><svg><use href="#teilen-icon"/></svg>Teilen</button>
+      </div>
+      <noscript>Bitte aktiviere JavaScript, um den Vers für das heutige Datum anzuzeigen.</noscript>
+    </main>
+    <div id="meldung" role="status"></div>
+  </div>
+  <dialog id="sprachwahl" aria-labelledby="s-titel">
+    <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
+    <h2 id="s-titel">Sprache</h2>
+    <input id="suche" type="search" dir="auto" autofocus autocomplete="off" spellcheck="false">
+    <div id="ergebnis" role="status"></div>
+    <div id="sprachenliste"></div>
+  </dialog>
+  <dialog id="nachweis" aria-labelledby="n-titel">
+    <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
+    <h2 id="n-titel" dir="auto"></h2>
+    <p id="rechte" dir="auto"></p>
+    <div class="linksammlung">
+      <a id="lizenz" dir="ltr" target="_blank" rel="noopener"></a>
+      <a id="quelle-link" dir="ltr" target="_blank" rel="noopener"></a>
+      <a id="daten-link" dir="ltr" target="_blank" rel="noopener"></a>
+    </div>
+  </dialog>
+  <dialog id="hintergrund" aria-labelledby="h-titel">
+    <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
+    <h2 id="h-titel">Die Idee dahinter</h2>
+    <p>Was lesen wir, wenn wir die vertrauten Tagesverse einmal beiseitelassen? Vielleicht eine Frage aus dem Buch Hiob, eine Familiengeschichte oder einen Satz, der erst im Zusammenhang verständlich wird.</p>
+    <h3>Wie entsteht die Auswahl?</h3>
+    <p>Für 2026 und 2027 wurden jeweils 365 Verse aus dem Alten Testament ausgelost. Jeder kommt nur einmal vor und pausiert danach fünf Jahre. Der Tagesvers folgt der Lutherbibel von 1912. Über „Luther 2017“ kannst du dieselbe Stelle in der revidierten Ausgabe bei der Deutschen Bibelgesellschaft im Zusammenhang lesen.</p>
+    <p>Ausgangspunkt waren die 23.215 Verse des Alten Testaments. Davon kommen 1.941 in den Herrnhuter Losungen der Jahrgänge 2005 bis 2027 vor. Auch bei längeren Abschnitten zählt jeder Vers einzeln.</p>
+    <p>Die übrigen 21.274 Verse bildeten den Lostopf. Einige davon können in anderen Jahrgängen der Herrnhuter Losungen stehen.</p>
+    <h3>Wie wechsle ich die Sprache?</h3>
+    <p>Über die Weltkugel kannst du dieselbe Stelle in anderen Bibelausgaben lesen. Ihre Versnummern weichen manchmal voneinander ab. Einige Ausgaben fassen mehrere Verse zu einem Abschnitt zusammen. Unter dem Vers findest du die Ausgabe und ihre Nutzungsbedingungen.</p>
+    <p>Ein Pfeil ↗ kennzeichnet externe Angebote. Ein Verslink führt zur Stelle oder zum Kapitel. Die öffentliche Ausgabe enthält nur als gemeinfrei ausgewiesene Bibeltexte. Bei Sammlungen suchst du die Stelle selbst. Manche enthalten nur Teile des Alten Testaments.</p>
+    <h3>Die Herrnhuter Losungen</h3>
+    <p>Die Tradition begann 1728 in Herrnhut. Die Brüdergemeine zieht für jeden Tag ein Wort aus dem Alten Testament. Dazu wählt die Redaktion einen passenden Lehrtext aus dem Neuen Testament.</p>
+    <h3>Wann kommt ein Vers wieder?</h3>
+    <p>Jedes gezogene Kärtchen pausiert zwei Jahrgänge. Trotzdem taucht zum Beispiel Josua 1,9 sowohl 2021 als auch 2022 auf. Die beiden Losungen zitieren unterschiedliche Teile desselben Verses. Erst 2024 waren die Kärtchen von 2021 wieder dabei. In diesen beiden Jahrgängen stimmen 107 Losungen in Bibelstelle und Wortlaut überein.</p>
+    <p>Alternative Losungen ist ein unabhängiges Projekt ohne Verbindung zur Herrnhuter Brüdergemeine.</p>
+    <div class="linksammlung">
+      <a href="https://www.losungen.de/" target="_blank" rel="noopener">Die offiziellen Losungen von heute <svg><use href="#extern"/></svg></a>
+      <a href="https://www.losungen.de/geschichte" target="_blank" rel="noopener">Geschichte der Losungen <svg><use href="#extern"/></svg></a>
+      <a href="https://www.losungen.de/die-losungen/jedes-jahr" target="_blank" rel="noopener">So wird in Herrnhut gezogen <svg><use href="#extern"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="auswahl" aria-labelledby="a-titel">
+    <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
+    <h2 id="a-titel">Archiv</h2>
+    <div class="monatswahl">
+      <button id="frueher" class="kreis links" aria-label="Vorheriger Monat"><svg><use href="#pfeil"/></svg></button>
+      <strong id="monat" aria-live="polite"></strong>
+      <button id="spaeter" class="kreis" aria-label="Nächster Monat"><svg><use href="#pfeil"/></svg></button>
+    </div>
+    <div class="woche" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+    <div id="tage"></div>
+    <button id="zum-heute">Heute</button>
+  </dialog>
+  <dialog id="kopierhilfe" aria-labelledby="k-titel">
+    <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
+    <h2 id="k-titel">Vers kopieren</h2>
+    <textarea readonly aria-label="Text zum Kopieren" rows="6"></textarea>
+  </dialog>
+</body>
+</html>
