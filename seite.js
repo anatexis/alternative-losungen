@@ -166,10 +166,6 @@ function tagesvers(datum) {
 
 let aktuell = heute();
 
-function starttag() {
-  return aktuell < ersterTag ? ersterTag : aktuell;
-}
-
 let tag;
 let monat;
 let timer;
@@ -247,7 +243,6 @@ function rueckseite(vers) {
   $('#lied').href = lied.wiki ? 'https://de.wikisource.org/wiki/' + lied.pfad
     : 'https://www.lieder-archiv.de/' + lied.pfad + '-notenblatt_' + m.lied + '.html';
   $('#kopieren').hidden = $('#teilen').hidden = false;
-  $('#kapitel').hidden = true;
   document.title = titel + ' · ' + document.title;
 }
 
@@ -261,6 +256,53 @@ function textWaehlen(art) {
 $('#literatur').onclick = () => textWaehlen('literatur');
 $('#bibel').onclick = () => textWaehlen('andacht');
 
+// Die längsten Texte der gewählten Ausgabe bestimmen einen gemeinsamen Zuschlag.
+// Die Messung erfolgt nur beim Laden und bei Größenänderungen, nie beim Blättern.
+function blattGroesse() {
+  const block = $('.block');
+  if (code !== 'de' && !sprache.extern && globalThis.texte?.[code]) {
+    const probe = document.createElement('div');
+    probe.className = 'messung';
+    probe.setAttribute('aria-hidden','true');
+    const zeilen = texte[code].filter(Boolean).map(e => e[1])
+      .sort((a,b) => b.length - a.length).slice(0,20);
+    const deutsch = Object.values(losungen).map(e => e.text)
+      .sort((a,b) => b.length - a.length).slice(0,20);
+    for (const [sprache,texte] of [[code,zeilen],['de',deutsch]]) {
+      for (const text of texte) {
+        const h = document.createElement('h1');
+        h.lang = sprache;
+        h.textContent = text;
+        probe.append(h);
+      }
+    }
+    block.append(probe);
+    const hoehen = Array.from(probe.children, h => h.offsetHeight);
+    const differenz = Math.max(...hoehen.slice(0,zeilen.length)) - Math.max(...hoehen.slice(zeilen.length));
+    probe.remove();
+    const zusatz = differenz > 0 && innerWidth < 360 ? 32 : 0;
+    block.style.setProperty('--mehr', Math.max(0,differenz + zusatz) + 'px');
+  }
+  schriftAnpassen();
+}
+
+function schriftAnpassen() {
+  const feld = hinten ? $('#rueckseite') : $('.versraum');
+  const text = hinten ? $('#lehrtext') : $('#vers');
+  text.style.removeProperty('font-size');
+  feld.scrollTop = 0;
+  if (feld.scrollHeight <= feld.clientHeight) return;
+  let min = innerWidth <= 530 ? 16 : 19;
+  let max = Math.floor(parseFloat(getComputedStyle(text).fontSize));
+  while (min < max) {
+    const mitte = Math.ceil((min+max)/2);
+    text.style.fontSize = mitte+'px';
+    if (feld.scrollHeight > feld.clientHeight) max = mitte-1;
+    else min = mitte;
+  }
+  text.style.fontSize = min+'px';
+}
+
 let wendeAnimation;
 function umdrehen() {
   const url = new URL(location.href);
@@ -268,15 +310,12 @@ function umdrehen() {
   else url.searchParams.set('seite', '2');
   try { history.pushState(null, '', url); }
   catch { location.assign(url); return; }
-  const wechseln = () => {
-    zeigeTag();
-    if ($('.datum').getBoundingClientRect().top < 0) $('.datum').scrollIntoView({block:'start'});
-  };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return wechseln();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return zeigeTag();
   const root = document.documentElement;
+  root.style.setProperty('--versatz', $('.zettel').offsetHeight * .18 + 'px');
   root.dataset.wende = hinten ? 'zurueck' : 'vor';
   if (document.startViewTransition) {
-    const film = document.startViewTransition(wechseln);
+    const film = document.startViewTransition(zeigeTag);
     wendeAnimation = film;
     // Bei raschem Weiterblättern überspringt der Browser die laufende Animation.
     film.ready.catch(error => { if (error.name !== 'AbortError') console.warn(error); });
@@ -287,7 +326,7 @@ function umdrehen() {
       }
     });
   } else {
-    wechseln();
+    zeigeTag();
     const falz = $('#falz');
     falz.classList.add('ersatz');
     falz.addEventListener('animationend', () => {
@@ -303,15 +342,21 @@ window.addEventListener('keydown', event => {
 
 function zeigeTag() {
   const wunsch = new URL(location.href).searchParams.get('tag');
-  tag = gueltig(wunsch) ? wunsch : starttag();
-  $('#heute').textContent = $('#zum-heute').textContent = aktuell < ersterTag && code === 'de' ? 'Start' : ui[1];
+  aktuell = heute();
+  tag = gueltig(wunsch) && wunsch <= aktuell ? wunsch : aktuell;
+  if (gueltig(wunsch) && wunsch > aktuell) {
+    try { history.replaceState(null, '', adresse(null)); } catch { /* Lokale Vorschau */ }
+  }
+  $('#weiter').disabled = tag >= aktuell;
+  $('#zurueck').disabled = tag <= ersterTag;
+  $('#heute').textContent = $('#zum-heute').textContent = ui[1];
   const vers = tagesvers(tag);
   const datum = lang.format(new Date(tag));
   $('time').dateTime = tag;
   $('time').textContent = datum;
   $('#datum').setAttribute('aria-label', datum + ', ' + ui[17]);
-  $('#heute').setAttribute('aria-current', tag === starttag() ? 'page' : 'false');
-  $('#archiv').setAttribute('aria-current', tag === starttag() ? 'false' : 'page');
+  $('#heute').setAttribute('aria-current', tag === aktuell ? 'page' : 'false');
+  $('#archiv').setAttribute('aria-current', tag === aktuell ? 'false' : 'page');
   $('#vers').textContent = vers?.text ?? ui[16];
   $('#vers').classList.toggle('lang', $('#vers').textContent.length > 120);
   $('#quelle').hidden = $('.aktionen').hidden = $('.zitat').hidden = !vers;
@@ -331,6 +376,7 @@ function zeigeTag() {
     $('#kapitel').lastChild.textContent = vers.label;
   }
   rueckseite(vers);
+  schriftAnpassen();
 }
 
 function adresse(datum) {
@@ -342,9 +388,9 @@ function adresse(datum) {
 
 function wechseln(datum) {
   aktuell = heute();
-  datum ??= starttag();
+  if (!datum || datum > aktuell) datum = aktuell;
   $('#auswahl').close();
-  const url = adresse(datum === starttag() ? null : datum);
+  const url = adresse(datum === aktuell ? null : datum);
   if (location.href !== url.href) {
     try { history.pushState(null, '', url); }
     catch { location.assign(url); return; }
@@ -368,16 +414,19 @@ document.addEventListener('visibilitychange', pruefeDatum);
 setInterval(pruefeDatum, 15000);
 
 function zeigeMonat(erster) {
-  monat = erster;
+  const letzterMonat = aktuell.slice(0,8) + '01';
+  monat = erster > letzterMonat ? letzterMonat : erster;
+  $('#spaeter').disabled = monat >= letzterMonat;
+  $('#frueher').disabled = monat <= ersterTag;
   $('#monat').textContent = kurz.format(new Date(monat));
   $('#tage').replaceChildren();
   for (let d = monat; d.slice(0, 7) === monat.slice(0, 7); d = verschiebe(d, 1)) {
     const knopf = document.createElement('button');
-    const vers = tagesvers(d);
+    const vers = d <= aktuell ? tagesvers(d) : null;
     knopf.textContent = nummer.format(Number(d.slice(-2)));
     knopf.dataset.tag = d;
     knopf.disabled = !vers;
-    knopf.setAttribute('aria-label', lang.format(new Date(d)) + ', ' + (vers?.stelle ?? ui[16]));
+    knopf.setAttribute('aria-label', lang.format(new Date(d)) + (vers ? ', ' + vers.stelle : ''));
     if (d === monat) knopf.style.gridColumnStart = (new Date(d).getUTCDay() + 6) % 7 + 1;
     if (d === tag) knopf.className = 'gewaehlt';
     if (d === aktuell) knopf.setAttribute('aria-current', 'date');
@@ -467,9 +516,12 @@ if (sprache.extern || code === 'de') {
   $('#vers').textContent = '…';
   const datei = document.createElement('script');
   datei.src = './texte/' + code + '.js';
-  datei.onload = datei.onerror = zeigeTag;
+  datei.onload = datei.onerror = () => { zeigeTag(); blattGroesse(); };
   document.head.append(datei);
 }
+
+window.addEventListener('resize', blattGroesse);
+document.fonts.ready.then(blattGroesse);
 
 function oeffneSprachwahl() {
   if (location.hash === '#sprachen' && !$('#sprachwahl').open) $('#sprache').click();

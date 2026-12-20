@@ -4,9 +4,11 @@
 
 Unabhängiges Leseprojekt für 2026 und 2027. Die 730 Tagesstellen stammen aus eigenen Ziehungen. Die offiziellen [Herrnhuter Losungen](https://www.losungen.de/) und die Lutherbibel 2017 sind verlinkt. Die deutsche Lesung verwendet Luther 1912.
 
+Die Navigation reicht bis zum heutigen Tag nach Berliner Zeit. Links in die Zukunft öffnen das heutige Blatt. Die statischen Jahresdateien sind öffentlich einsehbar.
+
 ## Text und Lied
 
-Über „Blatt wenden“ gelangst du auf die [Rückseite](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2). Auf Deutsch erscheint zuerst „Zum Nachdenken“ mit Literatur, Naturwissenschaft, eigenen Miniaturen und Fragen. Die Auswahl folgt 93 wiederkehrenden Motiven und enthält 51 Liedlinks. Die Quellen der Auszüge sind am Werktitel verlinkt. Eigene Übersetzungen lassen sich mit dem Original vergleichen. Als eigene Gedanken ausgewiesene Texte sind freie Betrachtungen zu den verlinkten Quellen.
+Über „Blatt wenden“ gelangst du auf die [Rückseite](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2). Auf Deutsch erscheint zuerst „Zum Nachdenken“ mit Auszügen aus Literatur, Naturwissenschaft und Weisheitstexten sowie einer eigenen Frage. Die Auswahl folgt 93 wiederkehrenden Motiven und enthält 51 Liedlinks. Die Quellen der Auszüge sind am Werktitel verlinkt. Eigene Übersetzungen lassen sich mit dem Original vergleichen.
 
 Unter [Bibel & Gebet](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2&text=andacht) bleibt die bisherige Lesung mit Gebet und einem von 48 Liedern verfügbar. Sie erscheint in den anderen Sprachansichten zuerst. Die Zuordnungen sind unabhängig von der Herrnhuter Redaktion. Die Liedseiten liegen beim [Lieder-Archiv](https://www.lieder-archiv.de/) und bei [Wikisource](https://de.wikisource.org/). Die Website lädt kein Liedmaterial von diesen Seiten.
 

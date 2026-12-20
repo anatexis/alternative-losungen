@@ -33,16 +33,9 @@ svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stro
 .kreis {width:40px;height:40px;border:1px solid var(--linie);border-radius:50%;flex:none}
 .kreis:hover {background:var(--hover);border-color:var(--akzent)}
 .links svg {transform:rotate(180deg)}
-.blatt {
-  --bildhoehe:min(45vw,79svh);
-  position:relative;isolation:isolate;min-height:100vh;min-height:100svh;
-  display:flex;flex-direction:column;
-}
-.landschaft {
-  position:absolute;z-index:-1;bottom:0;left:0;right:0;height:var(--bildhoehe);
-  background:url(assets/morgen.webp) center bottom / 100% 100% no-repeat;
-  mask-image:linear-gradient(to bottom,transparent, #000 48%);
-}
+body {background:radial-gradient(ellipse at 50% 34%,var(--papier),#efe6d6)}
+[data-modus=nacht] body {background:radial-gradient(ellipse at 50% 34%,#20304a,#091322)}
+.blatt {min-height:100svh;display:flex;flex-direction:column}
 [data-modus=nacht] .landschaft {filter:brightness(.78) saturate(.76);mask-image:linear-gradient(transparent 8%,#0002 45%,#000b 74%,#000 100%)}
 [data-modus=nacht] .marke img {filter:brightness(0) invert(94%)}
 header {display:flex;align-items:center;gap:clamp(20px,3vw,54px);padding:clamp(24px,3.8vh,48px) 5.2vw 0}
@@ -52,26 +45,47 @@ nav button {height:40px;position:relative}
 nav [aria-current=page]::after {content:"";position:absolute;bottom:0;height:2px;background:var(--orange);left:0;right:0}
 .original {border-left:1px solid var(--linie);padding-left:clamp(20px,2.7vw,50px);gap:6px}
 .original svg,.linksammlung svg {width:16px;height:16px}
-main {
-  display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;text-align:center;
-  padding:clamp(35px,6svh,85px) 5vw calc(var(--bildhoehe) * .44 + 18px);
+main {display:flex;flex:1;align-items:center;flex-direction:column;text-align:center;padding:clamp(16px,3svh,32px) 4vw 32px}
+.block {
+  position:relative;width:min(100%,980px);margin-top:clamp(14px,2.4svh,26px);
+  --hoehe:clamp(546px,calc(100svh - 200px),760px);
+  --ufer:clamp(142px,calc(var(--hoehe)*.27),212px);
+  --rand:clamp(14px,3.8vw,48px);
+  --kante:color-mix(in srgb,var(--papier),#665137 32%);
+  box-shadow:0 1px var(--kante),0 4px var(--papier),0 5px var(--kante),0 8px var(--papier),0 9px var(--kante),
+    0 15px 20px -9px #45301a38,0 20px 48px -12px #50341230,0 1px 5px #40271418;
+}
+.zettel {
+  height:calc(var(--hoehe) + var(--mehr,0px));position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;
+  padding:23px var(--rand) var(--ufer);background:var(--papier);
+}
+.zettel::before {
+  content:"";position:absolute;inset:0 0 auto;height:16px;
+  background:linear-gradient(to bottom,#98784f0e,transparent),repeating-linear-gradient(90deg,var(--linie) 0 5px,transparent 5px 10px) left bottom / 100% 1px no-repeat;
+}
+.landschaft {
+  position:absolute;z-index:-1;bottom:0;left:0;right:0;height:calc(var(--ufer)*2.12);
+  background:url(assets/morgen.webp) center bottom / cover no-repeat;
+  mask-image:linear-gradient(to bottom,transparent,#000 52%);
 }
 .datum,.aktionen,.monatswahl {display:flex;align-items:center;justify-content:center}
-.datum {gap:clamp(16px,2.2vw,40px)}
+.datum {gap:clamp(10px,1.3vw,24px);width:min(100%,420px)}
 .datum .kreis svg {width:17px}
-#datum {min-height:42px;font-size:17px;font-weight:550;gap:11px;letter-spacing:.01em}
+#datum {flex:1;min-width:0;height:44px;line-height:1.24;overflow-wrap:anywhere;font-size:17px;font-weight:550;gap:11px;letter-spacing:.01em}
 #datum svg {width:19px}
-article {width:100%}
+article {width:100%;min-height:0;min-width:0}
+#vorderseite {display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:100%}
 .zitat {
-  font:650 86px/1.05 Georgia,serif;color:var(--orange);
-  height:38px;margin:clamp(24px,3.6vh,54px) auto 15px;
+  font:650 clamp(60px,9svh,94px)/1 Georgia,serif;color:var(--orange);
+  height:.51em;margin:4px auto 10px;
 }
-h1 {font:420 clamp(39px,3.98vw,74px)/1.21 Georgia,serif;letter-spacing:-.033em;text-wrap:balance;max-width:16.5em;margin:auto;overflow-wrap:anywhere;hyphens:auto}
-h1.lang {font-size:clamp(30px,3vw,50px);max-width:23em;line-height:1.3}
-#quelle {margin-top:clamp(20px,3.1vh,42px);font-size:14px;color:var(--sekundaer)}
+.versraum {grid-row:2;overflow:auto;display:flex;flex-direction:column}
+h1 {font:420 clamp(30px,4vw,55px)/1.21 Georgia,serif;letter-spacing:-.033em;text-wrap:balance;margin:auto;overflow-wrap:anywhere;hyphens:auto}
+#quelle {grid-row:3;margin:12px auto;font-size:14px;color:var(--sekundaer);max-width:100%}
 #stelle {display:flex;align-items:center;justify-content:center;gap:17px;margin-bottom:7px;color:var(--akzent);font-weight:650;font-size:17px;letter-spacing:.1em;text-transform:uppercase}
 #stelle::before,#stelle::after {content:"";width:41px;height:1px;background:var(--orange)}
-.aktionen {margin-top:clamp(24px,4vh,58px);gap:8px;font-size:15px;font-weight:550}
+.aktionen {gap:8px;font-size:15px;font-weight:550}
 .aktionen>* {height:44px;padding:0 17px;border-radius:32px}
 .aktionen>*:hover {background:var(--hover)}
 .aktionen a {border:1px solid var(--linie);padding:0 20px}
@@ -99,66 +113,50 @@ dialog p {margin-top:12px;line-height:1.65;font-weight:430}
 #zum-heute {display:flex;margin:20px auto 0;color:var(--akzent);height:40px}
 textarea {width:100%;font:inherit;background:var(--papier);color:inherit;padding:12px}
 
-@media(max-width:1000px){
-  .original {display:none}
-  .blatt {--bildhoehe: min(60vw,70svh)}
-  .landschaft {background-size:cover}
-}
-@media(max-width:720px){
+@media(max-width:820px) {
+  main {padding:12px 3.2vw 26px}
+  .block {--hoehe:clamp(495px,calc(100svh - 216px),750px);--ufer:clamp(112px,calc(var(--hoehe)*.23),165px)}
   header {flex-wrap:wrap;gap:15px;padding:20px 6vw 0}
   .marke {font-size:clamp(18px,5.5vw,25px);gap:9px}
   .marke img {width:37px;height:auto}
   nav {order:1;width:100%;justify-content:center;gap:9vw;font-size:15px}
-  .blatt {--bildhoehe:min(108vw,55svh)}
-  main {padding:30px 4vw calc(var(--bildhoehe) * .49 + 12px)}
-  .datum {gap:3.4vw}
+  .datum {gap:2vw}
   .kreis {width:36px;height:36px}
   #datum {font-size:clamp(13px,3.8vw,16px);gap:7px}
   #datum svg {width:16px}
-  .zitat {margin:28px auto 8px;font-size:72px;height:32px}
-  h1 {font-size:clamp(30px,8.4vw,43px);line-height:1.24}
-  h1.lang {font-size:clamp(24px,6vw,32px)}
+  .zitat {font-size:62px}
+  h1 {font-size:clamp(27px,8.4vw,42px)}
   #stelle {font-size:15px}
-  #quelle {margin-top:22px;font-size:13px}
-  .aktionen {margin-top:26px;font-size:14px;gap:4px}
-  .aktionen>* {padding:0 10px;gap:6px}
-  .aktionen a {padding:0 13px}
+  #quelle {margin:9px auto;font-size:13px}
+  .aktionen {font-size:14px;gap:4px}
+  .aktionen>* {padding:0 9px;gap:5px}
+  .aktionen a {padding:0 10px}
   .aktionen svg {width:17px}
   h2 {font-size:28px}
 }
-@media(max-width:390px){
-  #datum svg {display:none}
-  .aktionen {gap:1px;font-size:13px}
-  .aktionen>* {padding:0 8px}
-  .aktionen a {padding:0 9px}
-}
-@media(max-height:830px) and (min-width:721px){
-  main {padding-top:27px;padding-bottom:calc(var(--bildhoehe) * .37 + 16px)}
-  .zitat {margin-top:20px}
-  h1 {font-size:min(3.95vw,6.1vh);max-width:19.5em}
-  .aktionen {margin-top:20px}
-}
-@media(max-width:720px) and (orientation:portrait){
+@media(max-width:530px) {
+  .block {--rand:12px;--ufer:clamp(105px,calc(var(--hoehe)*.26),176px)}
   .landschaft {background-image:url(assets/mobil.webp);background-size:100% 100%}
+  .aktionen {gap:1px;font-size:13px}
+  .aktionen>* {padding:0 7px}
+  .aktionen a {padding:0 8px}
 }
-@media(max-width:359px){
-  .aktionen {white-space:nowrap;font-size:12px}
-  .aktionen>* {padding:0 6px}
-  .zitat {margin-top:16px}
+@media(max-width:390px) {#datum svg {display:none}}
+@media(max-width:359px) {
+  .aktionen {font-size:12px}
+  .aktionen>* {padding:0 4px;gap:4px}
+  .aktionen a {padding:0 5px}
+  .block {--rand:8px}
 }
-@media(max-width:720px) and (max-height:700px){
-  main {padding-top:18px}
-  .aktionen {margin-top:12px}
-  h1 {font-size:28px}
-  #quelle {margin-top:14px}
-}
-@media(max-width:720px) and (max-height:660px) and (orientation:portrait){
+@media(max-width:820px) and (max-height:700px) {
   header {padding-top:12px;gap:6px}
-  .blatt {--bildhoehe:min(100vw,47svh)}
-  .zitat {margin:10px auto 6px}
-  h1 {font-size:26px}
+  main {padding-top:6px}
+  .block {--hoehe:clamp(425px,calc(100svh - 196px),506px);--ufer:90px;margin-top:8px}
+  .zettel {padding-top:18px}
+  .zitat {font-size:46px;margin:0 auto 6px}
+  #quelle {margin:4px auto;font-size:12px}
+  #stelle {margin:0 auto;font-size:13px}
 }
-
 /* Die Auswahl bleibt auch bei langen Sprach- und Buchtiteln erreichbar. */
 .marke {margin-right:0;margin-inline-end:auto;min-width:0;overflow-wrap:anywhere}
 .marke img {flex:none}
@@ -215,29 +213,33 @@ nav button {height:auto;min-height:40px;overflow-wrap:anywhere}
 }
 
 /* Die Rückseite sitzt auf demselben Kalenderblatt. */
-#wenden {margin-top:12px;min-height:42px;padding:8px 18px;font-size:15px;line-height:1.35;
+#wenden {margin-top:7px;min-height:42px;width:min(100%,218px);padding:8px 12px;font-size:15px;line-height:1.35;
   border-radius:24px;color:var(--papier);background:var(--tinte);font-weight:600;gap:10px}
 #wenden svg {width:18px}
 #wenden:hover {background:var(--akzent);color:var(--papier)}
 .umgedreht #wenden svg {transform:scaleX(-1)}
-main:has(#wenden:not([hidden])) {padding-bottom:calc(var(--bildhoehe) * .39 + 10px)}
-#rueckseite {width:min(100%,850px);overflow-wrap:anywhere}
+#rueckseite {width:min(100%,850px);overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;padding:0 5px;
+  display:flex;flex-direction:column;align-items:center}
+#rueckseite>* {flex-shrink:0}
+.gebetsteil {display:contents}
+#rueckseite h1 {margin:0 auto}
+#rueckseite .auswahl-text {margin-bottom:auto}
+#rueckseite #lied {margin-top:auto}
 #motiv,#gebetstitel {font:600 14px/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--akzent)}
 #lehrtext {font-size:clamp(27px,2.7vw,44px);max-width:23em;letter-spacing:-.012em;line-height:1.28}
 #lehrtext.lang {font-size:clamp(22px,2.15vw,34px)}
-#lehrstelle {margin:10px 0 0;color:var(--sekundaer);font-size:14px;max-width:100%;min-height:32px}
+#lehrstelle {margin:3px 0 0;color:var(--sekundaer);font-size:14px;max-width:100%;min-height:32px}
 #lehrstelle svg,#lied svg:last-child {width:15px}
 #lehrstelle:not([href]) {cursor:default}
 #lehrstelle[href]:hover,#lied:hover {text-decoration:underline;text-underline-offset:4px}
-#gebetstitel {display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;margin:17px auto 8px}
+#gebetstitel {display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;margin:8px auto 3px}
 #gebetstitel::before,#gebetstitel::after {content:"";height:1px;width:44px;background:var(--orange)}
-#gebet {font:italic 420 clamp(19px,1.65vw,25px)/1.4 Georgia,serif;max-width:30em;margin:auto;text-wrap:balance}
-#lied {color:var(--akzent);margin-top:12px;padding:7px 0;min-height:42px;font-weight:600;max-width:100%}
-.umgedreht .aktionen {margin-top:8px}
-.auswahl-text {display:inline-flex;gap:clamp(15px,3vw,30px);margin-top:14px;border-bottom:1px solid var(--linie)}
+#gebet {font:italic 420 clamp(19px,1.65vw,25px)/1.4 Georgia,serif;max-width:30em;margin:0 auto;text-wrap:balance}
+#lied {color:var(--akzent);margin-top:3px;padding:5px 0;min-height:42px;font-weight:600;max-width:100%}
+.auswahl-text {display:inline-flex;gap:clamp(15px,3vw,30px);margin-top:0;border-bottom:1px solid var(--linie)}
 .auswahl-text button {color:var(--sekundaer);font-size:clamp(13px,3.8vw,15px);min-height:42px;border-bottom:2px solid transparent;margin-bottom:-1px}
 .auswahl-text button[aria-pressed=true] {border-color:var(--orange);color:var(--tinte);font-weight:650}
-#rueckseite #motiv {margin:20px auto 10px}
+#rueckseite #motiv {margin:8px auto 4px}
 .literatur #lehrtext,#originaltext p {white-space:pre-line}
 #originaltext {color:var(--sekundaer);font-size:13px;margin:2px auto;max-width:38em}
 #originaltext summary {cursor:pointer;padding:5px}
@@ -245,9 +247,10 @@ main:has(#wenden:not([hidden])) {padding-bottom:calc(var(--bildhoehe) * .39 + 10
 #originaltext p {font:italic 18px/1.35 Georgia,serif;padding:6px}
 .literatur #lehrtext.lang {max-width:27em}
 
-/* Die schräge Kante schiebt sich von der unteren Ecke über das alte Blatt.
-   Ihr Schatten liegt auf der neuen Seite. Oben und unten liegen 18vh dazwischen. */
-#falz {position:fixed;inset:0 auto 0 0;width:1px;pointer-events:none}
+/* Nur Papier und Falz erhalten eine eigene Momentaufnahme. */
+:root[data-wende] {view-transition-name:none}
+[data-wende] .zettel {view-transition-name:zettel}
+#falz {position:absolute;inset:0;overflow:hidden;pointer-events:none}
 [data-wende] {
   --dauer:720ms cubic-bezier(.42,0,.72,.56);
   --faltung:linear-gradient(to right,transparent 0%,#49321614 8%,#45311e3b 19%,
@@ -259,39 +262,38 @@ main:has(#wenden:not([hidden])) {padding-bottom:calc(var(--bildhoehe) * .39 + 10
     #203551 43%,#172339 49.7%,#010510ba 50%,transparent);
 }
 [data-wende] #falz {view-transition-name:falz}
-::view-transition-group(root),::view-transition-new(root) {animation:none}
-::view-transition-old(root) {z-index:1;mix-blend-mode:normal;animation:abheben var(--dauer)}
-::view-transition-new(root) {mix-blend-mode:normal}
+::view-transition-group(zettel),::view-transition-new(zettel) {animation:none}
+::view-transition-old(zettel) {z-index:1;mix-blend-mode:normal;animation:abheben var(--dauer)}
+::view-transition-new(zettel) {mix-blend-mode:normal}
 ::view-transition-group(falz) {
-  z-index:2;width:clamp(200px,36vw,580px);height:100%;
-  transform-origin:top left;background:var(--faltung);animation:rollen var(--dauer)
+  z-index:2;overflow:hidden;animation:none
 }
-[data-wende=zurueck]::view-transition-old(root) {animation-name:abheben-zurueck}
-[data-wende=zurueck]::view-transition-group(falz) {animation-name:rollen-zurueck}
+::view-transition-image-pair(falz),#falz.ersatz::before {
+  content:"";position:absolute;inset:0;transform-origin:top left;background:var(--faltung);animation:rollen var(--dauer)
+}
+[data-wende=zurueck]::view-transition-old(zettel) {animation-name:abheben-zurueck}
+[data-wende=zurueck]::view-transition-image-pair(falz),[data-wende=zurueck] #falz.ersatz::before {animation-name:rollen-zurueck}
 @keyframes abheben {
-  from {clip-path:polygon(0 0,calc(100vw + 18vh) 0,100vw 100%,0 100%)}
-  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);clip-path:polygon(0 0,calc(50vw + 9vh) 0,calc(50vw - 9vh) 100%,0 100%)}
-  to {clip-path:polygon(0 0,0 0,-18vh 100%,0 100%)}
+  from {clip-path:polygon(0 0,calc(100% + var(--versatz)) 0,100% 100%,0 100%)}
+  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);clip-path:polygon(0 0,calc(50% + var(--versatz)*.5) 0,calc(50% - var(--versatz)*.5) 100%,0 100%)}
+  to {clip-path:polygon(0 0,0 0,calc(-1 * var(--versatz)) 100%,0 100%)}
 }
 @keyframes abheben-zurueck {
-  from {clip-path:polygon(-18vh 0,100% 0,100% 100%,0 100%)}
-  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);clip-path:polygon(calc(50vw - 9vh) 0,100% 0,100% 100%,calc(50vw + 9vh) 100%)}
-  to {clip-path:polygon(100vw 0,100% 0,100% 100%,calc(100vw + 18vh) 100%)}
+  from {clip-path:polygon(calc(-1 * var(--versatz)) 0,100% 0,100% 100%,0 100%)}
+  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);clip-path:polygon(calc(50% - var(--versatz)*.5) 0,100% 0,100% 100%,calc(50% + var(--versatz)*.5) 100%)}
+  to {clip-path:polygon(100% 0,100% 0,100% 100%,calc(100% + var(--versatz)) 100%)}
 }
 @keyframes rollen {
-  0% {transform:translateX(calc(100vw + 18vh)) skewX(atan(-.18)) scaleX(.01) translateX(-50%)}
-  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);transform:translateX(calc(50vw + 9vh)) skewX(atan(-.18)) scaleX(1) translateX(-50%)}
+  0% {transform:translateX(calc(100% + var(--versatz))) skewX(atan(-.18)) scaleX(.01) translateX(-50%)}
+  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);transform:translateX(calc(50% + var(--versatz)*.5)) skewX(atan(-.18)) scaleX(.5) translateX(-50%)}
   100% {transform:translateX(0) skewX(atan(-.18)) scaleX(.01) translateX(-50%)}
 }
 @keyframes rollen-zurueck {
-  0% {transform:translateX(-18vh) skewX(atan(.18)) scaleX(-.01) translateX(-50%)}
-  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);transform:translateX(calc(50vw - 9vh)) skewX(atan(.18)) scaleX(-1) translateX(-50%)}
-  100% {transform:translateX(100vw) skewX(atan(.18)) scaleX(-.01) translateX(-50%)}
+  0% {transform:translateX(calc(-1 * var(--versatz))) skewX(atan(.18)) scaleX(-.01) translateX(-50%)}
+  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);transform:translateX(calc(50% - var(--versatz)*.5)) skewX(atan(.18)) scaleX(-.5) translateX(-50%)}
+  100% {transform:translateX(100%) skewX(atan(.18)) scaleX(-.01) translateX(-50%)}
 }
-[data-wende] #falz.ersatz {z-index:2;width:40vw;background:var(--faltung);transform-origin:top left;animation:rollen var(--dauer)}
-[data-wende=zurueck] #falz.ersatz {animation-name:rollen-zurueck}
 @media(max-height:820px) {
-  main:has(#wenden:not([hidden])) {padding-bottom:calc(var(--bildhoehe) * .30 + 8px)}
   #wenden {margin-top:6px;min-height:38px;font-size:14px}
 }
 @media(max-width:720px) {
@@ -301,4 +303,14 @@ main:has(#wenden:not([hidden])) {padding-bottom:calc(var(--bildhoehe) * .39 + 10
   #gebet {font-size:19px}
   #lied {font-size:15px}
   #lehrstelle {font-size:13px}
+}
+.messung {position:absolute;visibility:hidden;inset:0 var(--rand);overflow:hidden;pointer-events:none}
+.messung h1 {font-size:clamp(16px,3vw,24px)}
+@media(max-height:820px), (max-width:530px) {
+  #rueckseite #motiv {margin:4px auto;font-size:12px}
+  #gebetstitel {margin:4px auto}
+  #gebet {font-size:17px}
+  #lehrstelle {min-height:24px}
+  #lied {min-height:34px}
+  .auswahl-text button {min-height:36px}
 }

@@ -25,9 +25,7 @@
     <symbol id="wende-icon" viewBox="0 0 24 24"><path d="M20 13V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6l8-8Zm0 0h-6a2 2 0 0 0-2 2v6"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
   </svg>
-  <div id="falz" aria-hidden="true"></div>
   <div class="blatt">
-    <div class="landschaft" aria-hidden="true"></div>
     <header>
       <a class="marke" href="./index.html"><img src="assets/zeichen.svg" alt="" width="47" height="42">Alternative Losungen</a>
       <nav aria-label="Hauptmenü">
@@ -54,40 +52,46 @@
         </button>
         <button class="kreis" id="weiter" aria-label="Nächster Tag"><svg><use href="#pfeil"/></svg></button>
       </div>
-      <article id="vorderseite" aria-live="polite">
-        <div class="zitat" aria-hidden="true">“</div>
-        <h1 id="vers">Die Losung wird geladen …</h1>
-        <div id="quelle" hidden>
-          <p id="stelle"></p>
-          <button id="ausgabe" aria-haspopup="dialog"></button>
+      <div class="block">
+        <div class="zettel">
+          <div class="landschaft" aria-hidden="true"></div>
+          <article id="vorderseite" aria-live="polite">
+            <div class="zitat" aria-hidden="true">“</div>
+            <div class="versraum"><h1 id="vers">Die Losung wird geladen …</h1></div>
+            <div id="quelle" hidden>
+              <p id="stelle"></p>
+              <button id="ausgabe" aria-haspopup="dialog"></button>
+            </div>
+          </article>
+          <article id="rueckseite" hidden aria-live="polite" aria-labelledby="motiv">
+            <div class="auswahl-text" role="group" lang="de" dir="ltr" aria-label="Text zur Tageslosung">
+              <button id="literatur" aria-pressed="false">Zum Nachdenken</button>
+              <button id="bibel" aria-pressed="false">Bibel &amp; Gebet</button>
+            </div>
+            <p id="motiv" lang="de" dir="ltr"></p>
+            <h1 id="lehrtext" dir="auto"></h1>
+            <a id="lehrstelle" target="_blank" rel="noopener"><bdi></bdi><svg aria-hidden="true"><use href="#extern"/></svg></a>
+            <details id="originaltext" hidden lang="de" dir="ltr">
+              <summary></summary>
+              <p></p>
+            </details>
+            <div class="gebetsteil" lang="de" dir="ltr">
+              <h2 id="gebetstitel">Gebet</h2>
+              <p id="gebet"></p>
+              <a id="lied" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#note"/></svg><span></span><svg aria-hidden="true"><use href="#extern"/></svg></a>
+            </div>
+          </article>
+          <div class="aktionen" hidden>
+            <a id="kapitel" target="_blank" rel="noopener"><svg><use href="#buch"/></svg>Luther 2017</a>
+            <button id="kopieren"><svg><use href="#kopie"/></svg>Kopieren</button>
+            <button id="teilen"><svg><use href="#teilen-icon"/></svg>Teilen</button>
+          </div>
+          <button id="wenden" aria-controls="vorderseite rueckseite" hidden>
+            <svg aria-hidden="true"><use href="#wende-icon"/></svg><span>Blatt wenden</span>
+          </button>
         </div>
-      </article>
-      <article id="rueckseite" hidden aria-live="polite" aria-labelledby="motiv">
-        <div class="auswahl-text" role="group" lang="de" dir="ltr" aria-label="Text zur Tageslosung">
-          <button id="literatur" aria-pressed="false">Zum Nachdenken</button>
-          <button id="bibel" aria-pressed="false">Bibel &amp; Gebet</button>
-        </div>
-        <p id="motiv" lang="de" dir="ltr"></p>
-        <h1 id="lehrtext" dir="auto"></h1>
-        <a id="lehrstelle" target="_blank" rel="noopener"><bdi></bdi><svg aria-hidden="true"><use href="#extern"/></svg></a>
-        <details id="originaltext" hidden lang="de" dir="ltr">
-          <summary></summary>
-          <p></p>
-        </details>
-        <div class="gebetsteil" lang="de" dir="ltr">
-          <h2 id="gebetstitel">Gebet</h2>
-          <p id="gebet"></p>
-          <a id="lied" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#note"/></svg><span></span><svg aria-hidden="true"><use href="#extern"/></svg></a>
-        </div>
-      </article>
-      <div class="aktionen" hidden>
-        <a id="kapitel" target="_blank" rel="noopener"><svg><use href="#buch"/></svg>Luther 2017</a>
-        <button id="kopieren"><svg><use href="#kopie"/></svg>Kopieren</button>
-        <button id="teilen"><svg><use href="#teilen-icon"/></svg>Teilen</button>
+        <div id="falz" aria-hidden="true"></div>
       </div>
-      <button id="wenden" aria-controls="vorderseite rueckseite" hidden>
-        <svg aria-hidden="true"><use href="#wende-icon"/></svg><span>Blatt wenden</span>
-      </button>
       <noscript>Bitte aktiviere JavaScript, um den Vers für das heutige Datum anzuzeigen.</noscript>
     </main>
     <div id="meldung" role="status"></div>
@@ -113,13 +117,14 @@
     <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
     <h2 id="h-titel">Die Idee dahinter</h2>
     <p>Was lesen wir, wenn wir die vertrauten Tagesverse einmal beiseitelassen? Vielleicht eine Frage aus dem Buch Hiob, eine Familiengeschichte oder einen Satz, der erst im Zusammenhang verständlich wird.</p>
+    <p>Jeden Tag um Mitternacht nach Berliner Zeit öffnet sich ein neues Blatt. Im Archiv kannst du frühere Tage nachlesen.</p>
     <h3>Wie entsteht die Auswahl?</h3>
     <p>Für 2026 und 2027 wurden jeweils 365 Verse aus dem Alten Testament ausgelost. Jeder kommt nur einmal vor und pausiert danach fünf Jahre. Der Tagesvers folgt der Lutherbibel von 1912. Über „Luther 2017“ kannst du dieselbe Stelle in der revidierten Ausgabe bei der Deutschen Bibelgesellschaft im Zusammenhang lesen.</p>
     <p>Ausgangspunkt waren die 23.215 Verse des Alten Testaments. Davon kommen 1.941 in den Herrnhuter Losungen der Jahrgänge 2005 bis 2027 vor. Auch bei längeren Abschnitten zählt jeder Vers einzeln.</p>
     <p>Die übrigen 21.274 Verse bildeten den Lostopf. Einige davon können in anderen Jahrgängen der Herrnhuter Losungen stehen.</p>
     <h3>Was steht auf der Rückseite?</h3>
-    <p>„Blatt wenden“ führt zu einem zweiten Blick auf den Vers. Ein Gedicht, eine Beobachtung aus der Natur oder eine kleine Geschichte greift ein Motiv auf. Manche Texte widersprechen dem Vers. Was die beiden miteinander zu tun haben, bleibt eine offene Frage.</p>
-    <p>Die 93 Themen kehren wieder. Bei Auszügen führt der Werktitel zur Quelle. Übersetzungen, Miniaturen und Fragen sind für diese Seite entstanden. Ein „Eigener Gedanke“ ist eine freie Auseinandersetzung mit dem verlinkten Text.</p>
+    <p>„Blatt wenden“ führt zu einem zweiten Blick auf den Vers. Ein Ausschnitt aus einem Gedicht, einer wissenschaftlichen Beobachtung oder einer Erzählung greift ein Motiv auf. Manche Texte widersprechen dem Vers. Was die beiden miteinander zu tun haben, bleibt eine offene Frage.</p>
+    <p>Die 93 Themen kehren wieder. Jeder Werktitel führt zur Quelle. Die Fragen unter den Auszügen sind für diese Seite entstanden. Bei eigenen Übersetzungen kannst du den zugrunde liegenden Text aufklappen.</p>
     <p>Unter „Bibel &amp; Gebet“ stehen ein Vers aus dem Neuen Testament und ein kurzes Gebet. Auf beiden Seiten führt die Note zu einem passenden Lied im Lieder-Archiv oder bei Wikisource.</p>
     <h3>Wie wechsle ich die Sprache?</h3>
     <p>Über die Weltkugel kannst du dieselbe Stelle in anderen Bibelausgaben lesen. Ihre Versnummern weichen manchmal voneinander ab. Einige Ausgaben fassen mehrere Verse zu einem Abschnitt zusammen. Unter dem Vers findest du die Ausgabe und ihre Nutzungsbedingungen.</p>
