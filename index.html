@@ -10,6 +10,7 @@
   <script defer src="losungen.js"></script>
   <script defer src="kalender.js"></script>
   <script defer src="sprachen.js"></script>
+  <script defer src="andacht.js"></script>
   <script defer src="seite.js"></script>
 </head>
 <body>
@@ -19,6 +20,8 @@
     <symbol id="buch" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5v14Q8 17 12 20q4-3 10-1.5v-14Q16 3 12 6v14"/></symbol>
     <symbol id="kopie" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h.2"/></symbol>
     <symbol id="teilen-icon" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H4a1 1 0 0 0-1 1v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a1 1 0 0 0-1-1h-1"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></symbol>
+    <symbol id="wende-icon" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3M2 12h20m-4-4 4 4-4 4"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
   </svg>
   <div class="blatt">
@@ -49,7 +52,7 @@
         </button>
         <button class="kreis" id="weiter" aria-label="Nächster Tag"><svg><use href="#pfeil"/></svg></button>
       </div>
-      <article aria-live="polite">
+      <article id="vorderseite" aria-live="polite">
         <div class="zitat" aria-hidden="true">“</div>
         <h1 id="vers">Die Losung wird geladen …</h1>
         <div id="quelle" hidden>
@@ -57,11 +60,24 @@
           <button id="ausgabe" aria-haspopup="dialog"></button>
         </div>
       </article>
+      <article id="rueckseite" hidden aria-live="polite" aria-labelledby="motiv">
+        <p id="motiv" lang="de" dir="ltr"></p>
+        <h1 id="lehrtext" dir="auto"></h1>
+        <a id="lehrstelle" target="_blank" rel="noopener"><bdi></bdi><svg aria-hidden="true"><use href="#extern"/></svg></a>
+        <div class="gebetsteil" lang="de" dir="ltr">
+          <h2 id="gebetstitel">Gebet</h2>
+          <p id="gebet"></p>
+          <a id="lied" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#note"/></svg><span></span><svg aria-hidden="true"><use href="#extern"/></svg></a>
+        </div>
+      </article>
       <div class="aktionen" hidden>
         <a id="kapitel" target="_blank" rel="noopener"><svg><use href="#buch"/></svg>Luther 2017</a>
         <button id="kopieren"><svg><use href="#kopie"/></svg>Kopieren</button>
         <button id="teilen"><svg><use href="#teilen-icon"/></svg>Teilen</button>
       </div>
+      <button id="wenden" aria-controls="vorderseite rueckseite" hidden>
+        <svg aria-hidden="true"><use href="#wende-icon"/></svg><span>Text &amp; Lied</span>
+      </button>
       <noscript>Bitte aktiviere JavaScript, um den Vers für das heutige Datum anzuzeigen.</noscript>
     </main>
     <div id="meldung" role="status"></div>
@@ -91,6 +107,9 @@
     <p>Für 2026 und 2027 wurden jeweils 365 Verse aus dem Alten Testament ausgelost. Jeder kommt nur einmal vor und pausiert danach fünf Jahre. Der Tagesvers folgt der Lutherbibel von 1912. Über „Luther 2017“ kannst du dieselbe Stelle in der revidierten Ausgabe bei der Deutschen Bibelgesellschaft im Zusammenhang lesen.</p>
     <p>Ausgangspunkt waren die 23.215 Verse des Alten Testaments. Davon kommen 1.941 in den Herrnhuter Losungen der Jahrgänge 2005 bis 2027 vor. Auch bei längeren Abschnitten zählt jeder Vers einzeln.</p>
     <p>Die übrigen 21.274 Verse bildeten den Lostopf. Einige davon können in anderen Jahrgängen der Herrnhuter Losungen stehen.</p>
+    <h3>Was steht auf der Rückseite?</h3>
+    <p>Über „Text &amp; Lied“ findest du einen Vers aus dem Neuen Testament, ein kurzes Gebet und ein Lied zum Tag. Die Zusammenstellungen greifen ein Motiv der Tagesstelle auf. Manchmal antwortet der zweite Text mit einem Gegenbild, etwa mit einer Bitte um Frieden auf einen Bericht von Gewalt.</p>
+    <p>Die Themen wiederholen sich im Laufe des Jahres. Die Gebete sind für dieses Projekt entstanden. Die Liedtitel führen zum Lieder-Archiv oder zu Wikisource.</p>
     <h3>Wie wechsle ich die Sprache?</h3>
     <p>Über die Weltkugel kannst du dieselbe Stelle in anderen Bibelausgaben lesen. Ihre Versnummern weichen manchmal voneinander ab. Einige Ausgaben fassen mehrere Verse zu einem Abschnitt zusammen. Unter dem Vers findest du die Ausgabe und ihre Nutzungsbedingungen.</p>
     <p>Ein Pfeil ↗ kennzeichnet externe Angebote. Ein Verslink führt zur Stelle oder zum Kapitel. Die öffentliche Ausgabe enthält nur als gemeinfrei ausgewiesene Bibeltexte. Bei Sammlungen suchst du die Stelle selbst. Manche enthalten nur Teile des Alten Testaments.</p>

@@ -4,6 +4,12 @@
 
 Unabhängiges Leseprojekt für 2026 und 2027. Die 730 Tagesstellen stammen aus eigenen Ziehungen. Die offiziellen [Herrnhuter Losungen](https://www.losungen.de/) und die Lutherbibel 2017 sind verlinkt. Die deutsche Lesung verwendet Luther 1912.
 
+## Text und Lied
+
+Die [Rückseite](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2) ergänzt jede Tagesstelle um einen Vers aus dem Neuen Testament, ein eigens formuliertes Gebet und ein verlinktes Lied. Die Zuordnungen sind unabhängig von der Herrnhuter Redaktion. Die 93 Motive und 48 Lieder kehren wieder. Die Liedseiten liegen beim [Lieder-Archiv](https://www.lieder-archiv.de/) und bei [Wikisource](https://de.wikisource.org/). Die Website lädt kein Liedmaterial von diesen Seiten.
+
+In 27 Sprachen stammt der zweite Vers aus derselben Ausgabe wie der Tagesvers. In den übrigen Ansichten steht die deutsche Lesung aus Luther 1912. Die Gebete und Liedvorschläge sind deutsch.
+
 ## Quellen
 
 Von 91 Sprachoptionen sind 28 Ausgaben mit als gemeinfrei ausgewiesenen Bibeltexten lokal enthalten. Andere Sprachoptionen führen zu externen Ausgaben oder Sammlungen. Verszählung und Umfang können abweichen. Die Anzeige des Ausgabennamens öffnet die Quellenangaben. [Datenquellen und Prüfsummen](quellen.json)

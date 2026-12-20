@@ -174,6 +174,76 @@ let tag;
 let monat;
 let timer;
 
+const wendenTexte = {
+  de:['Text & Lied','Zur Tageslosung'], en:['Reading & hymn','Daily text'],
+  ar:['قراءة وترنيمة','آية اليوم'], my:['ကျမ်းချက်နှင့်ဓမ္မသီချင်း','နေ့စဉ်ကျမ်းချက်'],
+  zh:['经文与诗歌','今日经文'], da:['Tekst og salme','Dagens ord'],
+  fa:['متن و سرود','آیۀ امروز'], fi:['Teksti ja virsi','Päivän sana'],
+  fr:['Lecture et cantique','Verset du jour'], it:['Lettura e inno','Versetto del giorno'],
+  ja:['聖句と賛美歌','今日のみことば'], lv:['Lasījums un dziesma','Dienas pants'],
+  nl:['Lezing en lied','Dagtekst'], pl:['Czytanie i pieśń','Werset dnia'],
+  pt:['Leitura e hino','Versículo do dia'], ru:['Чтение и гимн','Стих дня'],
+  sv:['Läsning och psalm','Dagens ord'], es:['Lectura e himno','Versículo del día'],
+  cs:['Čtení a píseň','Verš dne'], hu:['Ige és ének','Napi ige'],
+  uk:['Читання та гімн','Вірш дня'], th:['บทอ่านและเพลงสรรเสริญ','ข้อพระคัมภีร์ประจำวัน'],
+  mg:['Vakiteny sy hira','Andininy anio'], no:['Lesning og salme','Dagens ord'],
+  sr:['Читање и песма','Стих дана'], eo:['Legaĵo kaj himno','Hodiaŭa verso'],
+  el:['Ανάγνωσμα και ύμνος','Εδάφιο ημέρας'], he:['קריאה ושיר','פסוק היום']
+};
+globalThis.lehrtexte = {};
+const mitLehrtext = new Set(Object.keys(wendenTexte).filter(id => id !== 'de' && id !== 'he'));
+let hinten = false;
+
+function rueckseite(vers) {
+  const m = andacht.motive[andacht.tage[tag]];
+  hinten = !!(vers && m && new URL(location.href).searchParams.get('seite') === '2');
+  $('#wenden').hidden = !vers || !m;
+  $('#vorderseite').hidden = hinten;
+  $('#rueckseite').hidden = !hinten;
+  $('main').classList.toggle('umgedreht', hinten);
+  const label = (wendenTexte[code] || wendenTexte.en)[Number(hinten)];
+  $('#wenden span').textContent = label + (!hinten && !mitLehrtext.has(code) && code !== 'de' ? ' · DE' : '');
+  if (!hinten) return;
+
+  const lesung = lehrtexte[code]?.[m.ref];
+  const [stelle,text] = lesung || [m.stelle,m.text];
+  const lied = andacht.lieder[m.lied];
+  $('#motiv').textContent = m.titel;
+  $('#lehrtext').lang = lesung ? code : 'de';
+  $('#lehrtext').textContent = text;
+  $('#lehrtext').classList.toggle('lang',text.length > 155);
+  const quelle = lesung ? sprache.ausgabe : 'Luther 1912';
+  $('#lehrstelle bdi').textContent = stelle + ' · ' + quelle;
+  const [buch,kap] = m.ref.split('.');
+  // Bei Ausgaben ohne Kapitelansicht keinen Rohdaten-Download auslösen.
+  const ausgabe = lesung ? sprache.ebible : 'deu1912';
+  $('#lehrstelle svg').toggleAttribute('hidden', !ausgabe);
+  if (ausgabe) $('#lehrstelle').href = 'https://ebible.org/' + ausgabe + '/' + buch + kap.padStart(2,'0') + '.htm';
+  else $('#lehrstelle').removeAttribute('href');
+  $('#gebetstitel').textContent = code === 'de' ? 'Gebet' : 'Gebet · Deutsch';
+  $('#gebet').textContent = m.gebet;
+  $('#lied span').textContent = lied.titel;
+  $('#lied').href = lied.wiki ? 'https://de.wikisource.org/wiki/' + lied.pfad
+    : 'https://www.lieder-archiv.de/' + lied.pfad + '-notenblatt_' + m.lied + '.html';
+  $('#kopieren').hidden = $('#teilen').hidden = false;
+  $('#kapitel').hidden = true;
+  document.title = stelle + ' · ' + document.title;
+}
+
+function umdrehen() {
+  const url = new URL(location.href);
+  if (hinten) url.searchParams.delete('seite');
+  else url.searchParams.set('seite', '2');
+  try { history.pushState(null, '', url); }
+  catch { location.assign(url); return; }
+  zeigeTag();
+  if ($('.datum').getBoundingClientRect().top < 0) $('.datum').scrollIntoView({block:'start'});
+}
+$('#wenden').onclick = umdrehen;
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && hinten && !$('dialog[open]')) umdrehen();
+});
+
 function zeigeTag() {
   const wunsch = new URL(location.href).searchParams.get('tag');
   tag = gueltig(wunsch) ? wunsch : starttag();
@@ -203,6 +273,7 @@ function zeigeTag() {
     $('#kapitel').href = link;
     $('#kapitel').lastChild.textContent = vers.label;
   }
+  rueckseite(vers);
 }
 
 function adresse(datum) {
@@ -285,6 +356,10 @@ $('#modus').onclick = () => {
 };
 
 function versText() {
+  if (hinten) {
+    return [$('#lehrtext').textContent, $('#lehrstelle').textContent, '', $('#gebet').textContent,
+      '', $('#lied').textContent, $('#lied').href].join('\n');
+  }
   const quelle = [$('#stelle').textContent, $('#ausgabe').textContent].filter(Boolean).join(' · ');
   const nachweis = sprache.extern ? $('#kapitel').href :
     [sprache.copyright,sprache.lizenzUrl,sprache.lizenzUrl && sprache.url].filter(Boolean).join(' · ');
@@ -320,6 +395,12 @@ $('#teilen').onclick = async () => {
 };
 
 uebersetzen();
+if (mitLehrtext.has(code)) {
+  const quelle = document.createElement('script');
+  quelle.src = './lehrtexte/' + code + '.js';
+  quelle.onload = () => { if (hinten) zeigeTag(); };
+  document.head.append(quelle);
+}
 if (sprache.extern || code === 'de') {
   zeigeTag();
 } else {

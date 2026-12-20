@@ -5,7 +5,8 @@
     "nachweis": "https://ebible.org/details.php?id=deu1912",
     "quelle": "https://github.com/seven1m/open-bibles/blob/master/deu-luther1912.osis.xml",
     "datei": "losungen.js",
-    "sha256": "9374f6517193870fcade852e448757cb0c78fb6fd7bda4c29a66f252724ae116"
+    "sha256": "9374f6517193870fcade852e448757cb0c78fb6fd7bda4c29a66f252724ae116",
+    "lehrtext_sha256": "ba3b3e5d6872bc47dbd239f99006d445b0901cf84ff77a0a9effba311f3d3aa8"
   },
   "ar": {
     "ausgabe": "الكتاب المقدس باللغة العربية، فان دايك",
@@ -13,7 +14,8 @@
     "nachweis": "https://ebible.org/arb-vd/copyright.htm",
     "quelle": "https://bible.helloao.org/api/arb_vdv/complete.simple.json",
     "datei": "texte/ar.js",
-    "sha256": "a17460d11d6f2cee01203d4ebd85c637cfe40bb378f384bbd1804a1c099fd9d9"
+    "sha256": "a17460d11d6f2cee01203d4ebd85c637cfe40bb378f384bbd1804a1c099fd9d9",
+    "lehrtext_sha256": "f1c7ea1570c7e68f3eae6812b58df2ed4eb3caf9cbf26c45be11c399d6143dac"
   },
   "my": {
     "ausgabe": "မြန်မာကျမ်းစာ",
@@ -21,7 +23,8 @@
     "nachweis": "https://ebible.org/myajvb/copyright.htm",
     "quelle": "https://bible.helloao.org/api/mya_jvb/complete.simple.json",
     "datei": "texte/my.js",
-    "sha256": "3aad6b725547e140a56a0334ff6a586af7da9898008f598e7ea639b5e2d0e37d"
+    "sha256": "3aad6b725547e140a56a0334ff6a586af7da9898008f598e7ea639b5e2d0e37d",
+    "lehrtext_sha256": "0f35afa6bd435df64c5c8d580e14e75a0adf74ab5bb47e825eaf8cde5ac9e2bc"
   },
   "zh": {
     "ausgabe": "新标点和合本",
@@ -29,7 +32,8 @@
     "nachweis": "https://ebible.org/cmn-cu89s/copyright.htm",
     "quelle": "https://bible.helloao.org/api/cmn_cu1/complete.simple.json",
     "datei": "texte/zh.js",
-    "sha256": "343eb6b6d05ed28479f8159cf7c8b47e9b5490891f3fd158406c57bd1e93e907"
+    "sha256": "343eb6b6d05ed28479f8159cf7c8b47e9b5490891f3fd158406c57bd1e93e907",
+    "lehrtext_sha256": "600988745e11975022f39a3bc978f24b84c4134997cc14654cd7f99542ec6926"
   },
   "da": {
     "ausgabe": "Danish",
@@ -37,7 +41,8 @@
     "nachweis": "https://github.com/seven1m/open-bibles/blob/master/README.md",
     "quelle": "https://api.getbible.net/v2/danish.json",
     "datei": "texte/da.js",
-    "sha256": "c621bb6296412c3bf349fe7665f6aa8e71cddf465c544e917b22e06b40c1426b"
+    "sha256": "c621bb6296412c3bf349fe7665f6aa8e71cddf465c544e917b22e06b40c1426b",
+    "lehrtext_sha256": "104d98f7fde30786ab77ee66382a8f8cf2c6fe6f86e1f465aa728db2f84d1ec1"
   },
   "en": {
     "ausgabe": "World English Bible Classic",
@@ -45,7 +50,8 @@
     "nachweis": "https://ebible.org/eng-web/copyright.htm",
     "quelle": "https://bible.helloao.org/api/eng_web/complete.simple.json",
     "datei": "texte/en.js",
-    "sha256": "388e379c908f740d491dd0186ed5f1299ed423bc69f7976b9648db7ae3484810"
+    "sha256": "388e379c908f740d491dd0186ed5f1299ed423bc69f7976b9648db7ae3484810",
+    "lehrtext_sha256": "268b4b5c59d5e87360ff6026a25cbc0a50046fe5894fb7b5b75ce442a65d9edf"
   },
   "fa": {
     "ausgabe": "ترجمه قدیم",
@@ -53,7 +59,8 @@
     "nachweis": "https://ebible.org/pesOPV/copyright.htm",
     "quelle": "https://bible.helloao.org/api/pes_pbs/complete.simple.json",
     "datei": "texte/fa.js",
-    "sha256": "fdcdfefe523815e637007ef8de8117fd114a6d1d4c1cfe596e009df4b7bc5e04"
+    "sha256": "fdcdfefe523815e637007ef8de8117fd114a6d1d4c1cfe596e009df4b7bc5e04",
+    "lehrtext_sha256": "317d162f191f9de6b7a4569112aa29b1a32261990b5658cd749b86c9a17cabac"
   },
   "fi": {
     "ausgabe": "Raamattu",
@@ -61,7 +68,8 @@
     "nachweis": "https://github.com/amikael/HELFI/blob/master/LICENSES.md",
     "quelle": "https://bible.helloao.org/api/fin_wp/complete.simple.json",
     "datei": "texte/fi.js",
-    "sha256": "a713eb620d90204ca1267c51a90e2ec74a2a428dc1a2cb436dc8e29c6ed51760"
+    "sha256": "a713eb620d90204ca1267c51a90e2ec74a2a428dc1a2cb436dc8e29c6ed51760",
+    "lehrtext_sha256": "c6b488eba4b5bd6e4f9ee0a4b609ff2a125f9cb41f6b21ceff64be190bb8c57a"
   },
   "fr": {
     "ausgabe": "Louis Segond 1910",
@@ -69,7 +77,8 @@
     "nachweis": "https://ebible.org/fraLSG/copyright.htm",
     "quelle": "https://bible.helloao.org/api/fra_lsg/complete.simple.json",
     "datei": "texte/fr.js",
-    "sha256": "4fb9bc8675fc394398342a6190708e854eda3e0974c8e279262bc38939eb6c49"
+    "sha256": "4fb9bc8675fc394398342a6190708e854eda3e0974c8e279262bc38939eb6c49",
+    "lehrtext_sha256": "92e208c5c162ba951c71e92c0b58ef89c680328fe2d658b0954e973c1bb5334d"
   },
   "it": {
     "ausgabe": "Riveduta Bibbia 1927",
@@ -77,7 +86,8 @@
     "nachweis": "https://ebible.org/ita1927/copyright.htm",
     "quelle": "https://bible.helloao.org/api/ita_riv/complete.simple.json",
     "datei": "texte/it.js",
-    "sha256": "c3193230b57644557572294894f65d8d9e329478fced9aeb7c94b23bea52beb1"
+    "sha256": "c3193230b57644557572294894f65d8d9e329478fced9aeb7c94b23bea52beb1",
+    "lehrtext_sha256": "3a55c0051e8f872039e37cee52803dc3002b7934f0f7cdc0b600763ae6174d85"
   },
   "ja": {
     "ausgabe": "口語訳",
@@ -85,7 +95,8 @@
     "nachweis": "https://www.crosswire.org/sword/copyright/ModInfoCopyright.jsp?modName=JapKougo",
     "quelle": "https://bible.helloao.org/api/jpn_kou/complete.simple.json",
     "datei": "texte/ja.js",
-    "sha256": "98b4868497aa4327595c7f22058ee0005f57e152f542a7679079d3a3eb98ab92"
+    "sha256": "98b4868497aa4327595c7f22058ee0005f57e152f542a7679079d3a3eb98ab92",
+    "lehrtext_sha256": "ea29cf97b6bf6fb0661e8da08d7bd7ecf5442f3a5a723bec849fcfa8c8df07e0"
   },
   "lv": {
     "ausgabe": "Glika Bībele",
@@ -93,7 +104,8 @@
     "nachweis": "https://ftp.crosswire.org/sword/modules/ModInfo.jsp?modName=LvGluck8",
     "quelle": "https://github.com/scrollmapper/bible_databases/blob/master/formats/json/LvGluck8.json",
     "datei": "texte/lv.js",
-    "sha256": "e19180854c2388f1430db7efab3e3e5599923a427a987771cb25183ae8269e0e"
+    "sha256": "e19180854c2388f1430db7efab3e3e5599923a427a987771cb25183ae8269e0e",
+    "lehrtext_sha256": "229efc19f56cbe9c3e385e5eeed7473c0b3a8acea5a3f3c51201e0755572cfae"
   },
   "nl": {
     "ausgabe": "OpenVertaling",
@@ -101,7 +113,8 @@
     "nachweis": "https://ebible.org/nldov/copyright.htm",
     "quelle": "https://bible.helloao.org/api/nld_ov/complete.simple.json",
     "datei": "texte/nl.js",
-    "sha256": "0fd62e6543b01429bd41ea9241e90c58d55b5ecf81793da214f84548dfbd7e92"
+    "sha256": "0fd62e6543b01429bd41ea9241e90c58d55b5ecf81793da214f84548dfbd7e92",
+    "lehrtext_sha256": "58afb8c97e0b3c6401dca4f42ceee47712f16c0c51b8fff3dd93168b942f11dc"
   },
   "pl": {
     "ausgabe": "Biblia Gdańska",
@@ -109,7 +122,8 @@
     "nachweis": "https://www.crosswire.org/sword/copyright/ModInfoCopyright.jsp?modName=PolGdanska",
     "quelle": "https://bible.helloao.org/api/pol_wp/complete.simple.json",
     "datei": "texte/pl.js",
-    "sha256": "5ae7a769a00218609eaf4609c51bc61e1448b982536f95459cf17709973d9716"
+    "sha256": "5ae7a769a00218609eaf4609c51bc61e1448b982536f95459cf17709973d9716",
+    "lehrtext_sha256": "a5fbc65c13acce9588f55d2256dc502e9ba8b98c0666378a47c290e416cb3eeb"
   },
   "pt": {
     "ausgabe": "Bíblia Portuguesa Mundial",
@@ -117,7 +131,8 @@
     "nachweis": "https://ebible.org/porbrbsl/copyright.htm",
     "quelle": "https://bible.helloao.org/api/por_bsl/complete.simple.json",
     "datei": "texte/pt.js",
-    "sha256": "45555d96ab7ecf4b72162477ad42d606001ed74a7054a224b9bfe2c3df756aae"
+    "sha256": "45555d96ab7ecf4b72162477ad42d606001ed74a7054a224b9bfe2c3df756aae",
+    "lehrtext_sha256": "74c7c9a7f4de8c115f3a4f6da3f657b06a66a97e29107ec1d41ebec19319b2a1"
   },
   "ru": {
     "ausgabe": "Синодальный перевод",
@@ -125,7 +140,8 @@
     "nachweis": "https://ebible.org/russyn/copyright.htm",
     "quelle": "https://bible.helloao.org/api/rus_syn/complete.simple.json",
     "datei": "texte/ru.js",
-    "sha256": "fa9fc342b8a7b3056ada2bfe8a96caa26d3b543f328f068ca9a175d6124772d7"
+    "sha256": "fa9fc342b8a7b3056ada2bfe8a96caa26d3b543f328f068ca9a175d6124772d7",
+    "lehrtext_sha256": "971604658d4220985301eeb778585deccc2599405ebdd246b0d8f981a9e07460"
   },
   "sv": {
     "ausgabe": "Bibeln 1917",
@@ -133,7 +149,8 @@
     "nachweis": "https://www.crosswire.org/sword/modules/ModInfo.jsp?modName=Swe1917",
     "quelle": "https://bible.helloao.org/api/swe_wp/complete.simple.json",
     "datei": "texte/sv.js",
-    "sha256": "025a983e3456cad2dc265c0723853e4edef910476f9444d8c6605e14d8d3b38c"
+    "sha256": "025a983e3456cad2dc265c0723853e4edef910476f9444d8c6605e14d8d3b38c",
+    "lehrtext_sha256": "98a145c084d1b88e35cf0fda5a1036da73872ee634b7c1f4e662897f70df2954"
   },
   "es": {
     "ausgabe": "Santa Biblia — Reina Valera 1909",
@@ -141,7 +158,8 @@
     "nachweis": "https://ebible.org/spaRV1909/copyright.htm",
     "quelle": "https://bible.helloao.org/api/spa_r09/complete.simple.json",
     "datei": "texte/es.js",
-    "sha256": "6a437e9ab7084914d26364f5a80eef0bc694942e3a8ace222e200aaada0a4baf"
+    "sha256": "6a437e9ab7084914d26364f5a80eef0bc694942e3a8ace222e200aaada0a4baf",
+    "lehrtext_sha256": "33745b0824a39c2f12a77bf99eb1c9de0e0115a536b8bc5580bd5a6cba9fe40c"
   },
   "cs": {
     "ausgabe": "Bible Kralická 1613",
@@ -149,7 +167,8 @@
     "nachweis": "https://ebible.org/ces1613/copyright.htm",
     "quelle": "https://bible.helloao.org/api/ces_bkr/complete.simple.json",
     "datei": "texte/cs.js",
-    "sha256": "268667f8520b835098226e93b937b5e10332c16bcd2cbe312dc36d475b822ccf"
+    "sha256": "268667f8520b835098226e93b937b5e10332c16bcd2cbe312dc36d475b822ccf",
+    "lehrtext_sha256": "82aa40eb20ae17514b611d8e27e1e3190234e40231201a3f3761c8685654137f"
   },
   "hu": {
     "ausgabe": "Károli Biblia",
@@ -157,7 +176,8 @@
     "nachweis": "https://github.com/seven1m/open-bibles/blob/master/README.md",
     "quelle": "https://bible.helloao.org/api/hun_wp/complete.simple.json",
     "datei": "texte/hu.js",
-    "sha256": "cfc76a20c2960b20dabadc568b0ba69d987ab5a8e95e7a403a23b4da7aec828e"
+    "sha256": "cfc76a20c2960b20dabadc568b0ba69d987ab5a8e95e7a403a23b4da7aec828e",
+    "lehrtext_sha256": "548c9d96288a38a8742e3a1acae2a07076b636ee3095dad14ab6901d67320515"
   },
   "uk": {
     "ausgabe": "Біблія в пер. П.Куліша та І.Пулюя, 1905",
@@ -165,7 +185,8 @@
     "nachweis": "https://ebible.org/ukr1871/copyright.htm",
     "quelle": "https://bible.helloao.org/api/ukr_pan/complete.simple.json",
     "datei": "texte/uk.js",
-    "sha256": "e16fb956e42ca40ed83ef9a41113eb88f6e178af7707997ff109a5af87995a6a"
+    "sha256": "e16fb956e42ca40ed83ef9a41113eb88f6e178af7707997ff109a5af87995a6a",
+    "lehrtext_sha256": "b3de5a19864100404e555d2f9a67f6cad652b1c4864fdc4b2f87fa72e638202b"
   },
   "he": {
     "ausgabe": "Westminster Leningrad Codex",
@@ -181,7 +202,8 @@
     "nachweis": "https://ebible.org/thafb/copyright.htm",
     "quelle": "https://bible.helloao.org/api/tha_fbe/complete.simple.json",
     "datei": "texte/th.js",
-    "sha256": "49acf8e4559756fda6d365fba80f2290e60450dcb0f26bdb54eb267b5dd2aef8"
+    "sha256": "49acf8e4559756fda6d365fba80f2290e60450dcb0f26bdb54eb267b5dd2aef8",
+    "lehrtext_sha256": "433c2827dba8fc234ba8ca076983f40d186c798c876f0b602dad59220452d967"
   },
   "mg": {
     "ausgabe": "Baiboly Malagasy (1865)",
@@ -189,7 +211,8 @@
     "nachweis": "https://api.getbible.net/v2/translations.json",
     "quelle": "https://api.getbible.net/v2/mg1865.json",
     "datei": "texte/mg.js",
-    "sha256": "b1479c95dc1ce5ca7c3e4abbdf66179531622717cc8635eff7eefcaabb8b046d"
+    "sha256": "b1479c95dc1ce5ca7c3e4abbdf66179531622717cc8635eff7eefcaabb8b046d",
+    "lehrtext_sha256": "6cbf42e7acf51b463e15d65b6cb580a609a73b2bce42e7093bc021cd5c41c50e"
   },
   "no": {
     "ausgabe": "Bibelen 1930",
@@ -197,7 +220,8 @@
     "nachweis": "https://github.com/seven1m/open-bibles/blob/master/README.md",
     "quelle": "https://bible.helloao.org/api/nob_wp/complete.simple.json",
     "datei": "texte/no.js",
-    "sha256": "5b3af75a19cb7160b8fbcb0f3af16577fae6b034253a38076eebab69e8659064"
+    "sha256": "5b3af75a19cb7160b8fbcb0f3af16577fae6b034253a38076eebab69e8659064",
+    "lehrtext_sha256": "eb9a58093fe741e5b64794fb9905f97b227fac95172e4a7d151f166b5a3463f8"
   },
   "sr": {
     "ausgabe": "Sveto Pismo ili Biblija",
@@ -205,7 +229,8 @@
     "nachweis": "https://ebible.org/srp1865/copyright.htm",
     "quelle": "https://bible.helloao.org/api/srp_dkl/complete.simple.json",
     "datei": "texte/sr.js",
-    "sha256": "ec03d3f7aa05038ef786948edf9b5d3b4b5c57b2aaef03f64b531fc7f6bb8e60"
+    "sha256": "ec03d3f7aa05038ef786948edf9b5d3b4b5c57b2aaef03f64b531fc7f6bb8e60",
+    "lehrtext_sha256": "d3d955ec197e5c83fea604d3d92d78879574f674c6af2abb1a2b1dca40df7db7"
   },
   "eo": {
     "ausgabe": "Londona Biblio",
@@ -213,7 +238,8 @@
     "nachweis": "https://ebible.org/epo/copyright.htm",
     "quelle": "https://bible.helloao.org/api/epo_bfb/complete.simple.json",
     "datei": "texte/eo.js",
-    "sha256": "c9b7ec63fdc097a8917ea530649fc9db52b7bacf58ff6e28a9e034c7f9e69b1b"
+    "sha256": "c9b7ec63fdc097a8917ea530649fc9db52b7bacf58ff6e28a9e034c7f9e69b1b",
+    "lehrtext_sha256": "abe1bfbb692deefc13226c5f637a61e1d96c8c9e11e354f4e7754e76aa3b76b3"
   },
   "el": {
     "ausgabe": "Greek Modern",
@@ -221,6 +247,7 @@
     "nachweis": "https://api.getbible.net/v2/translations.json",
     "quelle": "https://api.getbible.net/v2/moderngreek.json",
     "datei": "texte/el.js",
-    "sha256": "c6424e6484cd0bddfa594acb42153fd36e749e8d4c09247eea8a932a83b8597a"
+    "sha256": "c6424e6484cd0bddfa594acb42153fd36e749e8d4c09247eea8a932a83b8597a",
+    "lehrtext_sha256": "c97488fac3dc3dad4ea670c1e2242495d3cdce11641d6f84deaf9f2907fbd59b"
   }
 }
