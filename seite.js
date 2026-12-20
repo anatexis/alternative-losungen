@@ -175,7 +175,7 @@ let monat;
 let timer;
 
 const wendenTexte = {
-  de:['Text & Lied','Zur Tageslosung'], en:['Reading & hymn','Daily text'],
+  de:['Blatt wenden','Zur Tageslosung'], en:['Reading & hymn','Daily text'],
   ar:['قراءة وترنيمة','آية اليوم'], my:['ကျမ်းချက်နှင့်ဓမ္မသီချင်း','နေ့စဉ်ကျမ်းချက်'],
   zh:['经文与诗歌','今日经文'], da:['Tekst og salme','Dagens ord'],
   fa:['متن و سرود','آیۀ امروز'], fi:['Teksti ja virsi','Päivän sana'],
@@ -195,9 +195,10 @@ const mitLehrtext = new Set(Object.keys(wendenTexte).filter(id => id !== 'de' &&
 let hinten = false;
 
 function rueckseite(vers) {
-  const m = andacht.motive[andacht.tage[tag]];
-  hinten = !!(vers && m && new URL(location.href).searchParams.get('seite') === '2');
-  $('#wenden').hidden = !vers || !m;
+  const id = andacht.tage[tag];
+  const params = new URL(location.href).searchParams;
+  hinten = !!(vers && id && params.get('seite') === '2');
+  $('#wenden').hidden = !vers || !id;
   $('#vorderseite').hidden = hinten;
   $('#rueckseite').hidden = !hinten;
   $('main').classList.toggle('umgedreht', hinten);
@@ -205,39 +206,95 @@ function rueckseite(vers) {
   $('#wenden span').textContent = label + (!hinten && !mitLehrtext.has(code) && code !== 'de' ? ' · DE' : '');
   if (!hinten) return;
 
-  const lesung = lehrtexte[code]?.[m.ref];
-  const [stelle,text] = lesung || [m.stelle,m.text];
-  const lied = andacht.lieder[m.lied];
+  const literatur = (params.get('text') || (code === 'de' ? 'literatur' : 'andacht')) === 'literatur';
+  $('#literatur').setAttribute('aria-pressed', String(literatur));
+  $('#bibel').setAttribute('aria-pressed', String(!literatur));
+  $('#literatur').textContent = code === 'de' ? 'Zum Nachdenken' : 'Literatur · DE';
+  $('#rueckseite').classList.toggle('literatur',literatur);
+  const inhalt = literatur ? stimmen : andacht;
+  const m = inhalt.motive[id];
+  const lied = inhalt.lieder[m.lied];
+  let {text,quelle,url} = m;
+  let spracheText = 'de';
+  let titel = m.titel;
+  if (!literatur) {
+    const lesung = lehrtexte[code]?.[m.ref];
+    const [stelle,wortlaut] = lesung || [m.stelle,m.text];
+    text = wortlaut;
+    titel = stelle;
+    if (lesung) spracheText = code;
+    quelle = stelle + ' · ' + (lesung ? sprache.ausgabe : 'Luther 1912');
+    const [buch,kap] = m.ref.split('.');
+    const ausgabe = lesung ? sprache.ebible : 'deu1912';
+    if (ausgabe) url = 'https://ebible.org/' + ausgabe + '/' + buch + kap.padStart(2,'0') + '.htm';
+  }
   $('#motiv').textContent = m.titel;
-  $('#lehrtext').lang = lesung ? code : 'de';
+  $('#lehrtext').lang = $('#lehrstelle').lang = spracheText;
   $('#lehrtext').textContent = text;
-  $('#lehrtext').classList.toggle('lang',text.length > 155);
-  const quelle = lesung ? sprache.ausgabe : 'Luther 1912';
-  $('#lehrstelle bdi').textContent = stelle + ' · ' + quelle;
-  const [buch,kap] = m.ref.split('.');
-  // Bei Ausgaben ohne Kapitelansicht keinen Rohdaten-Download auslösen.
-  const ausgabe = lesung ? sprache.ebible : 'deu1912';
-  $('#lehrstelle svg').toggleAttribute('hidden', !ausgabe);
-  if (ausgabe) $('#lehrstelle').href = 'https://ebible.org/' + ausgabe + '/' + buch + kap.padStart(2,'0') + '.htm';
+  $('#lehrtext').classList.toggle('lang',text.length > 155 || (literatur && (text.length > 100 || text.includes('\n'))));
+  $('#lehrstelle bdi').textContent = quelle;
+  $('#lehrstelle svg').toggleAttribute('hidden', !url);
+  if (url) $('#lehrstelle').href = url;
   else $('#lehrstelle').removeAttribute('href');
-  $('#gebetstitel').textContent = code === 'de' ? 'Gebet' : 'Gebet · Deutsch';
-  $('#gebet').textContent = m.gebet;
+  $('#originaltext').hidden = !m.original;
+  $('#originaltext').open = false;
+  $('#originaltext summary').textContent = 'Eigene Übersetzung · Originaltext';
+  $('#originaltext p').textContent = m.original || '';
+  $('#originaltext p').lang = m.sprache || 'de';
+  $('#gebetstitel').textContent = literatur ? 'Eine Frage' : code === 'de' ? 'Gebet' : 'Gebet · Deutsch';
+  $('#gebet').textContent = literatur ? m.frage : m.gebet;
   $('#lied span').textContent = lied.titel;
   $('#lied').href = lied.wiki ? 'https://de.wikisource.org/wiki/' + lied.pfad
     : 'https://www.lieder-archiv.de/' + lied.pfad + '-notenblatt_' + m.lied + '.html';
   $('#kopieren').hidden = $('#teilen').hidden = false;
   $('#kapitel').hidden = true;
-  document.title = stelle + ' · ' + document.title;
+  document.title = titel + ' · ' + document.title;
 }
 
+function textWaehlen(art) {
+  const url = new URL(location.href);
+  url.searchParams.set('text',art);
+  try { history.replaceState(null, '', url); }
+  catch { location.assign(url); return; }
+  zeigeTag();
+}
+$('#literatur').onclick = () => textWaehlen('literatur');
+$('#bibel').onclick = () => textWaehlen('andacht');
+
+let wendeAnimation;
 function umdrehen() {
   const url = new URL(location.href);
   if (hinten) url.searchParams.delete('seite');
   else url.searchParams.set('seite', '2');
   try { history.pushState(null, '', url); }
   catch { location.assign(url); return; }
-  zeigeTag();
-  if ($('.datum').getBoundingClientRect().top < 0) $('.datum').scrollIntoView({block:'start'});
+  const wechseln = () => {
+    zeigeTag();
+    if ($('.datum').getBoundingClientRect().top < 0) $('.datum').scrollIntoView({block:'start'});
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return wechseln();
+  const root = document.documentElement;
+  root.dataset.wende = hinten ? 'zurueck' : 'vor';
+  if (document.startViewTransition) {
+    const film = document.startViewTransition(wechseln);
+    wendeAnimation = film;
+    // Bei raschem Weiterblättern überspringt der Browser die laufende Animation.
+    film.ready.catch(error => { if (error.name !== 'AbortError') console.warn(error); });
+    film.finished.finally(() => {
+      if (film === wendeAnimation) {
+        delete root.dataset.wende;
+        wendeAnimation = null;
+      }
+    });
+  } else {
+    wechseln();
+    const falz = $('#falz');
+    falz.classList.add('ersatz');
+    falz.addEventListener('animationend', () => {
+      delete root.dataset.wende;
+      falz.classList.remove('ersatz');
+    }, {once:true});
+  }
 }
 $('#wenden').onclick = umdrehen;
 window.addEventListener('keydown', event => {
@@ -357,7 +414,10 @@ $('#modus').onclick = () => {
 
 function versText() {
   if (hinten) {
-    return [$('#lehrtext').textContent, $('#lehrstelle').textContent, '', $('#gebet').textContent,
+    const quelle = [$('#lehrstelle').textContent];
+    if (!$('#originaltext').hidden) quelle.push('Eigene Übersetzung');
+    if ($('#rueckseite').classList.contains('literatur') && $('#lehrstelle').href) quelle.push($('#lehrstelle').href);
+    return [$('#lehrtext').textContent, ...quelle, '', $('#gebet').textContent,
       '', $('#lied').textContent, $('#lied').href].join('\n');
   }
   const quelle = [$('#stelle').textContent, $('#ausgabe').textContent].filter(Boolean).join(' · ');

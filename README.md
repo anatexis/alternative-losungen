@@ -6,7 +6,9 @@ Unabhängiges Leseprojekt für 2026 und 2027. Die 730 Tagesstellen stammen aus e
 
 ## Text und Lied
 
-Die [Rückseite](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2) ergänzt jede Tagesstelle um einen Vers aus dem Neuen Testament, ein eigens formuliertes Gebet und ein verlinktes Lied. Die Zuordnungen sind unabhängig von der Herrnhuter Redaktion. Die 93 Motive und 48 Lieder kehren wieder. Die Liedseiten liegen beim [Lieder-Archiv](https://www.lieder-archiv.de/) und bei [Wikisource](https://de.wikisource.org/). Die Website lädt kein Liedmaterial von diesen Seiten.
+Über „Blatt wenden“ gelangst du auf die [Rückseite](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2). Auf Deutsch erscheint zuerst „Zum Nachdenken“ mit Literatur, Naturwissenschaft, eigenen Miniaturen und Fragen. Die Auswahl folgt 93 wiederkehrenden Motiven und enthält 51 Liedlinks. Die Quellen der Auszüge sind am Werktitel verlinkt. Eigene Übersetzungen lassen sich mit dem Original vergleichen. Als eigene Gedanken ausgewiesene Texte sind freie Betrachtungen zu den verlinkten Quellen.
+
+Unter [Bibel & Gebet](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2&text=andacht) bleibt die bisherige Lesung mit Gebet und einem von 48 Liedern verfügbar. Sie erscheint in den anderen Sprachansichten zuerst. Die Zuordnungen sind unabhängig von der Herrnhuter Redaktion. Die Liedseiten liegen beim [Lieder-Archiv](https://www.lieder-archiv.de/) und bei [Wikisource](https://de.wikisource.org/). Die Website lädt kein Liedmaterial von diesen Seiten.
 
 In 27 Sprachen stammt der zweite Vers aus derselben Ausgabe wie der Tagesvers. In den übrigen Ansichten steht die deutsche Lesung aus Luther 1912. Die Gebete und Liedvorschläge sind deutsch.
 

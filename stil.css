@@ -223,7 +223,6 @@ nav button {height:auto;min-height:40px;overflow-wrap:anywhere}
 main:has(#wenden:not([hidden])) {padding-bottom:calc(var(--bildhoehe) * .39 + 10px)}
 #rueckseite {width:min(100%,850px);overflow-wrap:anywhere}
 #motiv,#gebetstitel {font:600 14px/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--akzent)}
-#motiv {margin:clamp(20px,3.8vh,38px) auto 12px}
 #lehrtext {font-size:clamp(27px,2.7vw,44px);max-width:23em;letter-spacing:-.012em;line-height:1.28}
 #lehrtext.lang {font-size:clamp(22px,2.15vw,34px)}
 #lehrstelle {margin:10px 0 0;color:var(--sekundaer);font-size:14px;max-width:100%;min-height:32px}
@@ -235,10 +234,62 @@ main:has(#wenden:not([hidden])) {padding-bottom:calc(var(--bildhoehe) * .39 + 10
 #gebet {font:italic 420 clamp(19px,1.65vw,25px)/1.4 Georgia,serif;max-width:30em;margin:auto;text-wrap:balance}
 #lied {color:var(--akzent);margin-top:12px;padding:7px 0;min-height:42px;font-weight:600;max-width:100%}
 .umgedreht .aktionen {margin-top:8px}
-@media(prefers-reduced-motion:no-preference) {
-  main article:not([hidden]) {animation:aufdecken .24s ease-out}
-  @keyframes aufdecken {from {opacity:0;transform:perspective(900px) rotateY(-7deg)} to {opacity:1;transform:none}}
+.auswahl-text {display:inline-flex;gap:clamp(15px,3vw,30px);margin-top:14px;border-bottom:1px solid var(--linie)}
+.auswahl-text button {color:var(--sekundaer);font-size:clamp(13px,3.8vw,15px);min-height:42px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.auswahl-text button[aria-pressed=true] {border-color:var(--orange);color:var(--tinte);font-weight:650}
+#rueckseite #motiv {margin:20px auto 10px}
+.literatur #lehrtext,#originaltext p {white-space:pre-line}
+#originaltext {color:var(--sekundaer);font-size:13px;margin:2px auto;max-width:38em}
+#originaltext summary {cursor:pointer;padding:5px}
+#originaltext summary:hover {color:var(--akzent)}
+#originaltext p {font:italic 18px/1.35 Georgia,serif;padding:6px}
+.literatur #lehrtext.lang {max-width:27em}
+
+/* Die schräge Kante schiebt sich von der unteren Ecke über das alte Blatt.
+   Ihr Schatten liegt auf der neuen Seite. Oben und unten liegen 18vh dazwischen. */
+#falz {position:fixed;inset:0 auto 0 0;width:1px;pointer-events:none}
+[data-wende] {
+  --dauer:720ms cubic-bezier(.42,0,.72,.56);
+  --faltung:linear-gradient(to right,transparent 0%,#49321614 8%,#45311e3b 19%,
+    #50351b63 23.8%,#fff8e6 24%,#fffdf5 30%,#f9efdd 43%,#c9b99d 49.7%,
+    #58412770 50%,#49341d30 56%,#3024190e 72%,transparent 100%);
 }
+[data-modus=nacht][data-wende] {
+  --faltung:linear-gradient(to right,transparent,#040912b0 23.8%,#62748e 24%,#334762 30%,
+    #203551 43%,#172339 49.7%,#010510ba 50%,transparent);
+}
+[data-wende] #falz {view-transition-name:falz}
+::view-transition-group(root),::view-transition-new(root) {animation:none}
+::view-transition-old(root) {z-index:1;mix-blend-mode:normal;animation:abheben var(--dauer)}
+::view-transition-new(root) {mix-blend-mode:normal}
+::view-transition-group(falz) {
+  z-index:2;width:clamp(200px,36vw,580px);height:100%;
+  transform-origin:top left;background:var(--faltung);animation:rollen var(--dauer)
+}
+[data-wende=zurueck]::view-transition-old(root) {animation-name:abheben-zurueck}
+[data-wende=zurueck]::view-transition-group(falz) {animation-name:rollen-zurueck}
+@keyframes abheben {
+  from {clip-path:polygon(0 0,calc(100vw + 18vh) 0,100vw 100%,0 100%)}
+  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);clip-path:polygon(0 0,calc(50vw + 9vh) 0,calc(50vw - 9vh) 100%,0 100%)}
+  to {clip-path:polygon(0 0,0 0,-18vh 100%,0 100%)}
+}
+@keyframes abheben-zurueck {
+  from {clip-path:polygon(-18vh 0,100% 0,100% 100%,0 100%)}
+  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);clip-path:polygon(calc(50vw - 9vh) 0,100% 0,100% 100%,calc(50vw + 9vh) 100%)}
+  to {clip-path:polygon(100vw 0,100% 0,100% 100%,calc(100vw + 18vh) 100%)}
+}
+@keyframes rollen {
+  0% {transform:translateX(calc(100vw + 18vh)) skewX(atan(-.18)) scaleX(.01) translateX(-50%)}
+  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);transform:translateX(calc(50vw + 9vh)) skewX(atan(-.18)) scaleX(1) translateX(-50%)}
+  100% {transform:translateX(0) skewX(atan(-.18)) scaleX(.01) translateX(-50%)}
+}
+@keyframes rollen-zurueck {
+  0% {transform:translateX(-18vh) skewX(atan(.18)) scaleX(-.01) translateX(-50%)}
+  50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);transform:translateX(calc(50vw - 9vh)) skewX(atan(.18)) scaleX(-1) translateX(-50%)}
+  100% {transform:translateX(100vw) skewX(atan(.18)) scaleX(-.01) translateX(-50%)}
+}
+[data-wende] #falz.ersatz {z-index:2;width:40vw;background:var(--faltung);transform-origin:top left;animation:rollen var(--dauer)}
+[data-wende=zurueck] #falz.ersatz {animation-name:rollen-zurueck}
 @media(max-height:820px) {
   main:has(#wenden:not([hidden])) {padding-bottom:calc(var(--bildhoehe) * .30 + 8px)}
   #wenden {margin-top:6px;min-height:38px;font-size:14px}
