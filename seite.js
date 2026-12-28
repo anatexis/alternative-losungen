@@ -237,8 +237,8 @@ function rueckseite(vers) {
   $('#originaltext summary').textContent = 'Eigene Übersetzung · Originaltext';
   $('#originaltext p').textContent = m.original || '';
   $('#originaltext p').lang = m.sprache || 'de';
-  $('#gebetstitel').textContent = literatur ? 'Eine Frage' : code === 'de' ? 'Gebet' : 'Gebet · Deutsch';
-  $('#gebet').textContent = literatur ? m.frage : m.gebet;
+  $('#fragetitel').textContent = code === 'de' ? 'Eine Frage' : 'Eine Frage · Deutsch';
+  $('#frage').textContent = m.frage;
   $('#lied span').textContent = lied.titel;
   $('#lied').href = lied.wiki ? 'https://de.wikisource.org/wiki/' + lied.pfad
     : 'https://www.lieder-archiv.de/' + lied.pfad + '-notenblatt_' + m.lied + '.html';
@@ -286,21 +286,206 @@ function blattGroesse() {
   schriftAnpassen();
 }
 
+// Kurze Lesehilfen. Nur einzelne Stellen haben eine eigene Erläuterung.
+const stellenhinweise = {
+  'Jeremia 22,28': 'Chonja ist ein anderer Name für Jojachin, den jungen König von Juda. Als er sich 597 v. Chr. den Babyloniern ergab, verschleppten sie ihn und seine Familie nach Babylon. Jeremia vergleicht den gestürzten König mit einem Gefäß, das niemand mehr haben will. Mit „seinem Samen“ sind seine Nachkommen gemeint. Vers 30 kündigt an, dass keiner von ihnen in Juda als König regieren wird.',
+  '4. Mose 15,22': 'Was geschieht, wenn eine ganze Gemeinde ein Gebot übertritt, ohne es zu merken? Die Verse 22 bis 26 beschreiben, wie ein Opfer und die Fürsprache des Priesters die Versöhnung ermöglichen. Ab Vers 27 geht es um die Verfehlung eines Einzelnen.',
+  '1. Könige 5,6': 'Hier wird aufgezählt, wie aufwendig Salomos Königshof und sein Heer versorgt wurden. Auf die Pferde für die Streitwagen und die berittenen Soldaten folgen die Beamten, die sogar Gerste und Stroh für die Tiere herbeischaffen mussten.',
+  '1. Mose 15,12': 'Abram wartet auf ein Zeichen für Gottes Versprechen, ihm und seinen Nachkommen Land zu geben. Im Schlaf erfährt er zuerst von einer langen Zeit der Fremdherrschaft. Erst danach wird von der Rückkehr seiner Nachkommen erzählt.',
+  '1. Mose 18,3': 'Abraham sieht drei Männer vor seinem Zelt. Er läuft ihnen entgegen, bittet sie zu bleiben und lässt für sie ein Essen bereiten. Im weiteren Gespräch kündigen die Besucher an, dass Sara einen Sohn bekommen wird.',
+  '1. Mose 46,16': 'Jakob zieht mit seiner Familie nach Ägypten, wo sein Sohn Josef lebt. Die lange Liste nennt die Familien, die mitziehen. Hier ist Gad, einer von Jakobs Söhnen, mit seinen sieben Söhnen an der Reihe.',
+  '5. Mose 8,8': 'Mose stellt dem Hunger in der Wüste die Fülle des versprochenen Landes gegenüber. An die Aufzählung schließt sich eine Warnung an. Wenn es den Menschen gut geht, könnten sie vergessen, wem sie das verdanken.',
+  '1. Samuel 3,19': 'Der Junge Samuel hört nachts eine Stimme und hält sie zunächst für die des Priesters Eli. Mit Elis Hilfe erkennt er, wer ihn ruft. Der Vers beschreibt, wie Samuel später in ganz Israel als Prophet anerkannt wird.',
+  'Sprüche 17,5': 'Der Spruch verbindet den Spott über arme Menschen mit der Schadenfreude über fremdes Unglück. Wer einen Menschen wegen seiner Armut verachtet, trifft damit auch dessen Schöpfer.',
+  'Sprüche 28,23': 'Der Spruch fragt, wem man auf Dauer eher vertraut. Mit „straft“ ist hier gemeint, dass jemand einen anderen offen auf einen Fehler hinweist. Der Gegensatz ist die Schmeichelei.',
+  'Psalm 119,105': 'Die betende Person hat geschworen, sich an Gottes Gebote zu halten, und bittet mitten in einer Notlage um Leben. Das Bild der Lampe macht anschaulich, wie ein Wort den nächsten Schritt zeigen kann.',
+  'Psalm 148,8': 'In diesem Lied wird die ganze Schöpfung zum Lob aufgerufen. Nach Sonne, Mond und Sternen kommen Meerestiere, Wetter und Landschaften an die Reihe. Erst danach folgen die Menschen.',
+  'Hiob 8,18': 'Hier spricht Bildad, einer von Hiobs Freunden. Er vergleicht den Menschen, der Gott vergisst, mit einer üppig wachsenden Pflanze. Wird sie ausgerissen, scheint sogar ihr früherer Standort sie vergessen zu haben.',
+  'Hiob 21,11': 'Hiob widerspricht seinen Freunden. Wenn Unrecht immer bestraft wird, warum leben manche Gewalttäter so unbeschwert? Als Beispiel schildert er, wie ihre Kinder spielen und tanzen.',
+  'Hiob 28,28': 'Das Kapitel schildert, wie Menschen tief unter der Erde kostbare Metalle finden. Aber wo lässt sich Weisheit finden? Der letzte Vers antwortet mit der Ehrfurcht vor Gott und der Abkehr vom Bösen.'
+};
+const buchhinweise = {
+  '1. Mose':'Von den Anfängen der Welt führt die Erzählung zu Abraham, Isaak, Jakob und Josef. Immer wieder geht es um Nachkommen, Land und Konflikte in einer Familie.',
+  '2. Mose':'Das Buch erzählt von der Befreiung aus Ägypten, dem Bund am Sinai und dem Bau eines Heiligtums, das Israel auf dem Weg begleiten soll.',
+  '3. Mose':'Hier geht es um das Zusammenleben in der Nähe des Heiligtums. Die Vorschriften regeln unter anderem Opfer, Feste und den Umgang mit den Mitmenschen.',
+  '4. Mose':'Israel ist von der Wüste Sinai bis an die Grenze des versprochenen Landes unterwegs. Erzählungen wechseln mit Stammeslisten und Vorschriften für die Gemeinschaft.',
+  '5. Mose':'Kurz bevor Israel den Jordan überquert, blickt Mose auf die Wüstenzeit zurück. Er erinnert das Volk daran, wie es im neuen Land zusammenleben soll.',
+  Josua:'Nach Moses Tod führt Josua Israel über den Jordan. Die Erzählungen und Grenzbeschreibungen erklären, wie das Land unter den Stämmen verteilt wird.',
+  Richter:'Die Geschichten spielen vor der Zeit der Könige. In Krisen treten einzelne Frauen und Männer auf, die Israel aus der Bedrängnis führen.',
+  '1. Samuel':'Israel bekommt seinen ersten König. Die Erzählung folgt dem Propheten Samuel, König Saul und dessen späterem Nachfolger David.',
+  '2. Samuel':'David wird König über Israel. Neben seinen Erfolgen schildert das Buch auch Machtmissbrauch und die Kämpfe um die Nachfolge in seiner Familie.',
+  '1. Könige':'Nach Davids Tod regiert Salomo. Später zerfällt das Reich in Israel im Norden und Juda im Süden. Propheten stellen das Handeln der Könige infrage.',
+  '2. Könige':'Das Buch verfolgt den Weg der beiden Königreiche bis zur Eroberung Samarias durch Assyrien und Jerusalems durch Babylonien.',
+  '1. Chronik':'Die Chronik ordnet Menschen und Familien in die Geschichte Israels ein. Nach den Stammbäumen rücken David und die Vorbereitungen für den Tempel in den Mittelpunkt.',
+  '2. Chronik':'Die Chronik erzählt von Salomos Tempelbau und den Königen Judas. Sie fragt besonders danach, wie die Könige mit dem Gottesdienst in Jerusalem umgehen.',
+  Esra:'Nach dem Exil kehren Gruppen aus Babylonien zurück. Es geht darum, wer zur Gemeinschaft gehört und wie der Tempel in Jerusalem wieder aufgebaut wird.',
+  Nehemia:'Nach dem Exil wird die Stadtmauer Jerusalems wieder aufgebaut. Listen halten fest, wer zurückkehrt, mitarbeitet und Verantwortung übernimmt.',
+  Ester:'Am persischen Königshof droht den Juden im ganzen Reich die Vernichtung. Ester muss entscheiden, wann sie es wagen kann, beim König für ihr Volk einzutreten.',
+  Hiob:'Hiob verliert seine Kinder, seinen Besitz und seine Gesundheit. Im Streit mit seinen Freunden geht es darum, ob Leiden auf persönliche Schuld schließen lässt.',
+  Psalm:'Die Psalmen sind Lieder und Gebete. Oft wechselt im selben Lied die Stimme zwischen Klage, Bitte, Vertrauen und Dank.',
+  Sprüche:'Die Sprüche sammeln Erfahrungen aus dem Alltag. Häufig ergänzt die zweite Vershälfte die erste oder stellt ihr eine andere Haltung gegenüber.',
+  Prediger:'Der Sprecher prüft, was von Arbeit, Reichtum und Weisheit bleibt, wenn alles Leben vergänglich ist.',
+  Hohelied:'In diesen Liebesliedern suchen, beschreiben und vermissen zwei Liebende einander. Die Stimmen wechseln oft ohne Ankündigung.',
+  Jesaja:'Die Texte kreisen um Jerusalem, die Bedrohung durch andere Reiche und die Hoffnung auf einen Neuanfang nach der Verbannung.',
+  Jeremia:'Jeremia warnt Juda vor der Katastrophe, die mit der Eroberung Jerusalems durch Babylon eintritt. Im Buch stehen Anklagen, persönliche Klagen und Hoffnungsworte nebeneinander.',
+  Klagelieder:'Die Gedichte beklagen die Zerstörung Jerusalems. Mal spricht die Stadt selbst wie eine trauernde Frau, mal sprechen die Überlebenden.',
+  Hesekiel:'Hesekiel lebt unter den Verschleppten in Babylonien. Mit Visionen und Zeichenhandlungen deutet er den Verlust Jerusalems und die Hoffnung auf eine Rückkehr.',
+  Daniel:'Erzählungen vom Leben an fremden Königshöfen und Visionen vom Aufstieg und Fall großer Reiche fragen, wie Menschen unter fremder Herrschaft treu bleiben können.',
+  Hosea:'Hosea beschreibt das Verhältnis zwischen Gott und Israel mit Bildern aus einer verletzten Liebesbeziehung und aus dem Leben einer Familie.',
+  Joel:'Eine verheerende Heuschreckenplage steht am Anfang. Der Prophet ruft zur gemeinsamen Klage und Umkehr auf und spricht von der Erneuerung des Landes.',
+  Amos:'Amos klagt an, dass Wohlhabende auf Kosten armer Menschen leben und zugleich prächtige Gottesdienste feiern.',
+  Obadja:'Der Prophet wirft dem Nachbarvolk Edom vor, die Not Jerusalems bei der Eroberung ausgenutzt zu haben.',
+  Jona:'Jona soll der Stadt Ninive Unheil ankündigen. Als die Menschen umkehren und verschont werden, ärgert er sich über Gottes Erbarmen.',
+  Micha:'Micha prangert an, wie Mächtige Land und Häuser an sich bringen. Daneben stehen Bilder einer Zukunft, in der Menschen in Frieden leben können.',
+  Nahum:'Das Buch beschreibt den Untergang Ninives, der Hauptstadt des assyrischen Reiches, aus der Sicht der von Assyrien Bedrohten.',
+  Habakuk:'Der Prophet fragt Gott, warum er Gewalt geschehen lässt und warum ausgerechnet ein gewalttätiges Reich das Unrecht bestrafen soll.',
+  Zefanja:'Der Prophet warnt Jerusalem und die umliegenden Völker vor einem Tag des Gerichts. Am Ende steht die Hoffnung auf eine erneuerte Gemeinschaft.',
+  Haggai:'Nach der Rückkehr aus dem Exil drängt der Prophet darauf, den Tempel in Jerusalem wieder aufzubauen.',
+  Sacharja:'Nach dem Exil geht es um die Zukunft Jerusalems. Visionen und prophetische Worte begleiten den Wiederaufbau des Tempels.',
+  Maleachi:'In Streitgesprächen über den Tempeldienst und das Zusammenleben fragt der Prophet, was Treue zu Gott im Alltag bedeutet.'
+};
+
+function zeigeUmfeld(v) {
+  const [kapitel,nr] = v.stelle.split(',');
+  const buch = kapitel.slice(0,kapitel.lastIndexOf(' '));
+  const einzeln = stellenhinweise[v.stelle];
+  $('#umfeld-art').textContent = einzeln ? 'Zur Stelle' : 'Zum Buch';
+  $('#umfeld-titel').textContent = v.stelle;
+  $('#einordnung').textContent = einzeln || buchhinweise[buch];
+  $('#jojachin').hidden = v.stelle !== 'Jeremia 22,28';
+  const feld = $('#nachbarn');
+  feld.replaceChildren();
+  for (const [nummer,text] of Object.entries({...v.umfeld,[nr]:v.text})) {
+    const p = document.createElement('p');
+    p.dataset.nr = nummer;
+    if (nummer === nr) p.className = 'gezogen';
+    mitWortnoten(p,text);
+    feld.append(p);
+  }
+  $('#umfeld').showModal();
+  $('#umfeld').scrollTop = 0;
+}
+
+window.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+      $('dialog[open]') || e.target.isContentEditable ||
+      e.target.closest('input,textarea,select,[role="slider"],[role="tablist"]')) return;
+  e.preventDefault();
+  const links = e.key === 'ArrowLeft';
+  $(links !== (document.documentElement.dir === 'rtl') ? '#zurueck' : '#weiter').click();
+});
+
+function mitWortnoten(ziel, text) {
+  const noten = [];
+  for (const teil of kalender.wortteile(text)) {
+    if (!teil.sinn) {
+      ziel.append(teil.text);
+      continue;
+    }
+    const wort = document.createElement('button');
+    wort.className = 'wort';
+    wort.textContent = teil.text;
+    wort.setAttribute('aria-haspopup','dialog');
+    wort.setAttribute('aria-label', teil.text + ' – Worterklärung');
+    wort.onclick = () => {
+      $('#begriff').textContent = teil.text;
+      $('#sinn').textContent = teil.sinn;
+      $('#erklaerung').showModal();
+    };
+    ziel.append(wort);
+    noten.push(teil);
+  }
+  return noten;
+}
+
+function zusatz(ziel, teile, start) {
+  ziel.replaceChildren();
+  ziel.hidden = !teile.length;
+  for (const [i,text] of teile.entries()) {
+    const span = document.createElement('span');
+    span.dataset.nr = start + i;
+    mitWortnoten(span,text);
+    if (i) ziel.append(' ');
+    ziel.append(span);
+  }
+}
+
+function lesetext(vers, ersatz = '') {
+  const titel = $('#vers');
+  const {vor = [], nach = []} = vers?.kontext || {};
+  const nr = vers?.kontext ? Number(vers.stelle.split(',').pop()) : 0;
+  $('#umfeld').close();
+  $('#kontext').hidden = !vers?.umfeld;
+  $('#kontext').onclick = vers?.umfeld ? () => zeigeUmfeld(vers) : null;
+  $('#lesung').close();
+  $('#erklaerung').close();
+  $('#ganz').hidden = true;
+  $('#ganz').onclick = null;
+  $('#fussnote').hidden = true;
+  $('#satz').classList.toggle('mit-kontext', !!nr);
+  zusatz($('#davor'),vor,nr-vor.length);
+  zusatz($('#danach'),nach,nr+1);
+  titel.removeAttribute('data-nr');
+  titel.removeAttribute('aria-description');
+  titel.textContent = vers ? '' : ersatz;
+  if (!vers) return;
+  const noten = mitWortnoten(titel,vers.text);
+  if (nr) {
+    titel.dataset.nr = nr;
+    titel.setAttribute('aria-description','Gezogener Vers ' + nr);
+    const kapitel = vers.stelle.split(',')[0];
+    $('#ganz').textContent = 'Ganzen Satz lesen · Verse ' + (nr-vor.length) + '–' + (nr+nach.length);
+    $('#ganz').onclick = () => {
+      $('#satz-titel').textContent = kapitel + ',' + (nr-vor.length) + '–' + (nr+nach.length);
+      const feld = $('#lesetext');
+      feld.replaceChildren();
+      [...vor,vers.text,...nach].forEach((text,i) => {
+        const absatz = document.createElement('p');
+        absatz.dataset.nr = nr - vor.length + i;
+        if (i === vor.length) absatz.className = 'gezogen';
+        mitWortnoten(absatz,text);
+        feld.append(absatz);
+      });
+      $('#lesung').showModal();
+      $('#lesung').scrollTop = 0;
+    };
+  } else if (noten.length === 1) {
+    $('#fussnote').textContent = noten[0].text + ' – ' + noten[0].sinn;
+    $('#fussnote').hidden = false;
+  }
+}
+
 function schriftAnpassen() {
   const feld = hinten ? $('#rueckseite') : $('.versraum');
   const text = hinten ? $('#lehrtext') : $('#vers');
-  text.style.removeProperty('font-size');
-  feld.scrollTop = 0;
-  if (feld.scrollHeight <= feld.clientHeight) return;
-  let min = innerWidth <= 530 ? 16 : 19;
-  let max = Math.floor(parseFloat(getComputedStyle(text).fontSize));
-  while (min < max) {
-    const mitte = Math.ceil((min+max)/2);
-    text.style.fontSize = mitte+'px';
-    if (feld.scrollHeight > feld.clientHeight) max = mitte-1;
-    else min = mitte;
+  const satz = $('#satz');
+  const kontext = !hinten && satz.classList.contains('mit-kontext');
+  const fussnote = !hinten && !$('#fussnote').hidden;
+  if (!hinten) {
+    satz.classList.remove('kurz');
+    $('#ganz').hidden = true;
   }
-  text.style.fontSize = min+'px';
+  feld.scrollTop = 0;
+  function einpassen(min) {
+    text.style.removeProperty('font-size');
+    if (feld.scrollHeight <= feld.clientHeight) return true;
+    let max = Math.floor(parseFloat(getComputedStyle(text).fontSize));
+    while (min < max) {
+      const mitte = Math.ceil((min+max)/2);
+      text.style.fontSize = mitte+'px';
+      if (feld.scrollHeight > feld.clientHeight) max = mitte-1;
+      else min = mitte;
+    }
+    text.style.fontSize = min+'px';
+    return feld.scrollHeight <= feld.clientHeight;
+  }
+  if (kontext || fussnote) {
+    if (einpassen(innerWidth <= 530 ? 20 : 24)) return;
+    satz.classList.add('kurz');
+    $('#ganz').hidden = !kontext;
+  }
+  einpassen(innerWidth <= 530 ? 16 : 19);
 }
 
 let wendeAnimation;
@@ -357,7 +542,7 @@ function zeigeTag() {
   $('#datum').setAttribute('aria-label', datum + ', ' + ui[17]);
   $('#heute').setAttribute('aria-current', tag === aktuell ? 'page' : 'false');
   $('#archiv').setAttribute('aria-current', tag === aktuell ? 'false' : 'page');
-  $('#vers').textContent = vers?.text ?? ui[16];
+  lesetext(code === 'de' ? vers : null, vers?.text ?? ui[16]);
   $('#vers').classList.toggle('lang', $('#vers').textContent.length > 120);
   $('#quelle').hidden = $('.aktionen').hidden = $('.zitat').hidden = !vers;
   $('#meldung').textContent = '';
@@ -391,6 +576,7 @@ function wechseln(datum) {
   if (!datum || datum > aktuell) datum = aktuell;
   $('#auswahl').close();
   const url = adresse(datum === aktuell ? null : datum);
+  url.searchParams.delete('seite');
   if (location.href !== url.href) {
     try { history.pushState(null, '', url); }
     catch { location.assign(url); return; }
@@ -431,6 +617,10 @@ function zeigeMonat(erster) {
     if (d === tag) knopf.className = 'gewaehlt';
     if (d === aktuell) knopf.setAttribute('aria-current', 'date');
     knopf.onclick = () => wechseln(d);
+    if (vers?.daten) {
+      knopf.classList.add('treffer');
+      knopf.setAttribute('aria-label',knopf.getAttribute('aria-label')+', auch in Herrnhut');
+    }
     $('#tage').append(knopf);
   }
 }
@@ -466,7 +656,7 @@ function versText() {
     const quelle = [$('#lehrstelle').textContent];
     if (!$('#originaltext').hidden) quelle.push('Eigene Übersetzung');
     if ($('#rueckseite').classList.contains('literatur') && $('#lehrstelle').href) quelle.push($('#lehrstelle').href);
-    return [$('#lehrtext').textContent, ...quelle, '', $('#gebet').textContent,
+    return [$('#lehrtext').textContent, ...quelle, '', $('#frage').textContent,
       '', $('#lied').textContent, $('#lied').href].join('\n');
   }
   const quelle = [$('#stelle').textContent, $('#ausgabe').textContent].filter(Boolean).join(' · ');

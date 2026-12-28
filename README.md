@@ -1,22 +1,31 @@
 # Alternative Losungen
 
-[Zur Tageslesung](https://anatexis.github.io/alternative-losungen/) · [Sprachauswahl](https://anatexis.github.io/alternative-losungen/#sprachen)
+[Heute lesen](https://anatexis.github.io/alternative-losungen/) · [Zum Nachdenken](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2&text=literatur) · [Sprache wählen](https://anatexis.github.io/alternative-losungen/#sprachen)
 
-Unabhängiges Leseprojekt für 2026 und 2027. Die 730 Tagesstellen stammen aus eigenen Ziehungen. Die offiziellen [Herrnhuter Losungen](https://www.losungen.de/) und die Lutherbibel 2017 sind verlinkt. Die deutsche Lesung verwendet Luther 1912.
+Ein digitaler Abreißkalender für 2026 und 2027. Wer das Blatt wendet, findet ein Stück Literatur oder eine Beobachtung aus der Naturwissenschaft, dazu eine Frage und einen Liedvorschlag. Manchmal widerspricht der Text dem ausgelosten Bibelvers auf der Vorderseite.
 
-Die Navigation reicht bis zum heutigen Tag nach Berliner Zeit. Links in die Zukunft öffnen das heutige Blatt. Die statischen Jahresdateien sind öffentlich einsehbar.
+Am [20. Dezember](https://anatexis.github.io/alternative-losungen/?tag=2026-12-20&lang=de&seite=2&text=literatur) etwa fürchtet sich Abram bei Sonnenuntergang. Auf der Rückseite wird es in Goethes Gedicht *Ein Gleiches* ganz still.
 
-## Text und Lied
+> Wann beruhigt dich die Stille, wann macht sie dir Angst?
 
-Über „Blatt wenden“ gelangst du auf die [Rückseite](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2). Auf Deutsch erscheint zuerst „Zum Nachdenken“ mit Auszügen aus Literatur, Naturwissenschaft und Weisheitstexten sowie einer eigenen Frage. Die Auswahl folgt 93 wiederkehrenden Motiven und enthält 51 Liedlinks. Die Quellen der Auszüge sind am Werktitel verlinkt. Eigene Übersetzungen lassen sich mit dem Original vergleichen.
+## Blättern und weiterlesen
 
-Unter [Bibel & Gebet](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2&text=andacht) bleibt die bisherige Lesung mit Gebet und einem von 48 Liedern verfügbar. Sie erscheint in den anderen Sprachansichten zuerst. Die Zuordnungen sind unabhängig von der Herrnhuter Redaktion. Die Liedseiten liegen beim [Lieder-Archiv](https://www.lieder-archiv.de/) und bei [Wikisource](https://de.wikisource.org/). Die Website lädt kein Liedmaterial von diesen Seiten.
+- **Blatt wenden** öffnet auf Deutsch „Zum Nachdenken“. Zu jedem der 93 Motive gibt es einen Textauszug, eine offene Frage und einen Liedvorschlag. Der Werktitel führt zur Quelle. Bei eigenen Übersetzungen kannst du das Original aufklappen.
+- **Kontext** zeigt auf Deutsch die benachbarten Verse und eine kurze Einordnung. Tippe auf gepunktet unterstrichene Wörter, um ihre Bedeutung nachzuschlagen. Für längere Passagen gibt es die Schaltfläche „Ganzen Satz lesen“.
+- **Mit den Pfeiltasten** blätterst du tageweise. Über das Datum springst du zu einem früheren Blatt. Der Kalender reicht bis heute nach Berliner Zeit. Links in die Zukunft öffnen das heutige Blatt. Die Jahresdateien sind vollständig einsehbar.
 
-In 27 Sprachen stammt der zweite Vers aus derselben Ausgabe wie der Tagesvers. In den übrigen Ansichten steht die deutsche Lesung aus Luther 1912. Die Gebete und Liedvorschläge sind deutsch.
+## Sprachen und Quellen
 
-## Quellen
+Die 730 Verse stammen aus einer eigenen Ziehung, unabhängig von den [Herrnhuter Losungen](https://www.losungen.de/). Die deutsche Ausgabe verwendet Luther 1912 und verlinkt auf Luther 2017.
 
-Von 91 Sprachoptionen sind 28 Ausgaben mit als gemeinfrei ausgewiesenen Bibeltexten lokal enthalten. Andere Sprachoptionen führen zu externen Ausgaben oder Sammlungen. Verszählung und Umfang können abweichen. Die Anzeige des Ausgabennamens öffnet die Quellenangaben. [Datenquellen und Prüfsummen](quellen.json)
+Auf der Rückseite kannst du auch [Neues Testament](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2&text=andacht) wählen. In anderen Sprachen öffnet sich diese Ansicht zuerst. Der zweite Vers ist in 27 Sprachen verfügbar, sonst erscheint er auf Deutsch. Fragen und Liedvorschläge sind deutsch. Die Note führt zum [Lieder-Archiv](https://www.lieder-archiv.de/) oder zu [Wikisource](https://de.wikisource.org/). Die Seite bindet keine Liedtexte oder Aufnahmen ein.
+
+Die [Sprachauswahl](https://anatexis.github.io/alternative-losungen/#sprachen) umfasst 91 Einträge. 28 Ausgaben sind direkt auf der Seite lesbar. Die übrigen Einträge führen zu externen Ausgaben oder Sammlungen. Verszählung und Umfang können abweichen. Über den Namen der Ausgabe gelangst du zu den Quellenangaben.
+
+[Datenquellen und Prüfsummen](quellen.json)
+
+<details>
+<summary>Alle 28 eingebetteten Ausgaben und Nachweise zur Gemeinfreiheit</summary>
 
 | Sprache | Bibelausgabe | Nachweis |
 |---|---|---|
@@ -48,6 +57,8 @@ Von 91 Sprachoptionen sind 28 Ausgaben mit als gemeinfrei ausgewiesenen Bibeltex
 | Tschechisch | [Bible Kralická 1613](https://ebible.org/Scriptures/details.php?id=ces1613) | [Public Domain](https://ebible.org/ces1613/copyright.htm) |
 | Ukrainisch | [Біблія в пер. П.Куліша та І.Пулюя, 1905](https://ebible.org/Scriptures/details.php?id=ukr1871) | [Public Domain](https://ebible.org/ukr1871/copyright.htm) |
 | Ungarisch | [Károli Biblia](https://www.wordproject.org/bibles/hu/index.htm) | [Public Domain](https://github.com/seven1m/open-bibles/blob/master/README.md) |
+
+</details>
 
 Die Verszählung berücksichtigt Tabellen von SIL Global. [Lizenzhinweis](docs/SIL-LICENSE.txt)
 

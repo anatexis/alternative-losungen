@@ -45,28 +45,36 @@
     </header>
     <main>
       <div class="datum">
-        <button class="kreis links" id="zurueck" aria-label="Vorheriger Tag"><svg><use href="#pfeil"/></svg></button>
+        <button class="kreis links" id="zurueck" aria-keyshortcuts="ArrowLeft" aria-label="Vorheriger Tag"><svg><use href="#pfeil"/></svg></button>
         <button id="datum" aria-label="Datum auswählen">
           <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18"/></svg>
           <time></time>
         </button>
-        <button class="kreis" id="weiter" aria-label="Nächster Tag"><svg><use href="#pfeil"/></svg></button>
+        <button class="kreis" id="weiter" aria-keyshortcuts="ArrowRight" aria-label="Nächster Tag"><svg><use href="#pfeil"/></svg></button>
       </div>
       <div class="block">
         <div class="zettel">
           <div class="landschaft" aria-hidden="true"></div>
           <article id="vorderseite" aria-live="polite">
             <div class="zitat" aria-hidden="true">“</div>
-            <div class="versraum"><h1 id="vers">Die Losung wird geladen …</h1></div>
+            <div class="versraum">
+              <div id="satz">
+                <p id="davor" class="zusatz" hidden></p>
+                <h1 id="vers">Die Losung wird geladen …</h1>
+                <p id="danach" class="zusatz" hidden></p>
+                <p id="fussnote" hidden></p>
+              </div>
+              <button id="ganz" aria-haspopup="dialog" hidden>Ganzen Satz lesen</button>
+            </div>
             <div id="quelle" hidden>
               <p id="stelle"></p>
-              <button id="ausgabe" aria-haspopup="dialog"></button>
+              <button id="ausgabe" aria-haspopup="dialog"></button><button id="kontext" aria-haspopup="dialog" hidden>Kontext</button>
             </div>
           </article>
           <article id="rueckseite" hidden aria-live="polite" aria-labelledby="motiv">
             <div class="auswahl-text" role="group" lang="de" dir="ltr" aria-label="Text zur Tageslosung">
               <button id="literatur" aria-pressed="false">Zum Nachdenken</button>
-              <button id="bibel" aria-pressed="false">Bibel &amp; Gebet</button>
+              <button id="bibel" aria-pressed="false">Neues Testament</button>
             </div>
             <p id="motiv" lang="de" dir="ltr"></p>
             <h1 id="lehrtext" dir="auto"></h1>
@@ -75,9 +83,9 @@
               <summary></summary>
               <p></p>
             </details>
-            <div class="gebetsteil" lang="de" dir="ltr">
-              <h2 id="gebetstitel">Gebet</h2>
-              <p id="gebet"></p>
+            <div class="frageteil" lang="de" dir="ltr">
+              <h2 id="fragetitel">Eine Frage</h2>
+              <p id="frage"></p>
               <a id="lied" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#note"/></svg><span></span><svg aria-hidden="true"><use href="#extern"/></svg></a>
             </div>
           </article>
@@ -125,7 +133,7 @@
     <h3>Was steht auf der Rückseite?</h3>
     <p>„Blatt wenden“ führt zu einem zweiten Blick auf den Vers. Ein Ausschnitt aus einem Gedicht, einer wissenschaftlichen Beobachtung oder einer Erzählung greift ein Motiv auf. Manche Texte widersprechen dem Vers. Was die beiden miteinander zu tun haben, bleibt eine offene Frage.</p>
     <p>Die 93 Themen kehren wieder. Jeder Werktitel führt zur Quelle. Die Fragen unter den Auszügen sind für diese Seite entstanden. Bei eigenen Übersetzungen kannst du den zugrunde liegenden Text aufklappen.</p>
-    <p>Unter „Bibel &amp; Gebet“ stehen ein Vers aus dem Neuen Testament und ein kurzes Gebet. Auf beiden Seiten führt die Note zu einem passenden Lied im Lieder-Archiv oder bei Wikisource.</p>
+    <p>Unter „Neues Testament“ stehen ein Vers aus dem Neuen Testament und eine offene Frage. Auf beiden Seiten führt die Note zu einem passenden Lied im Lieder-Archiv oder bei Wikisource.</p>
     <h3>Wie wechsle ich die Sprache?</h3>
     <p>Über die Weltkugel kannst du dieselbe Stelle in anderen Bibelausgaben lesen. Ihre Versnummern weichen manchmal voneinander ab. Einige Ausgaben fassen mehrere Verse zu einem Abschnitt zusammen. Unter dem Vers findest du die Ausgabe und ihre Nutzungsbedingungen.</p>
     <p>Ein Pfeil ↗ kennzeichnet externe Angebote. Ein Verslink führt zur Stelle oder zum Kapitel. Die öffentliche Ausgabe enthält nur als gemeinfrei ausgewiesene Bibeltexte. Bei Sammlungen suchst du die Stelle selbst. Manche enthalten nur Teile des Alten Testaments.</p>
@@ -139,6 +147,25 @@
       <a href="https://www.losungen.de/geschichte" target="_blank" rel="noopener">Geschichte der Losungen <svg><use href="#extern"/></svg></a>
       <a href="https://www.losungen.de/die-losungen/jedes-jahr" target="_blank" rel="noopener">So wird in Herrnhut gezogen <svg><use href="#extern"/></svg></a>
     </div>
+  </dialog>
+  <dialog id="umfeld" aria-labelledby="umfeld-titel" lang="de">
+    <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
+    <div id="umfeld-art"></div>
+    <h2 id="umfeld-titel"></h2>
+    <p id="einordnung"></p>
+    <a id="jojachin" href="https://www.die-bibel.de/stichwort/22692/" target="_blank" rel="noreferrer" hidden>Jojachin im Bibellexikon ↗</a>
+    <h3>Im Zusammenhang · Luther 1912</h3>
+    <div id="nachbarn"></div>
+  </dialog>
+  <dialog id="lesung" aria-labelledby="satz-titel" lang="de">
+    <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
+    <h2 id="satz-titel"></h2>
+    <div id="lesetext"></div>
+  </dialog>
+  <dialog id="erklaerung" aria-labelledby="begriff" aria-describedby="sinn" lang="de">
+    <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>
+    <h2 id="begriff"></h2>
+    <p id="sinn"></p>
   </dialog>
   <dialog id="auswahl" aria-labelledby="a-titel">
     <form method="dialog"><button class="kreis" aria-label="Schließen"><svg><use href="#x"/></svg></button></form>

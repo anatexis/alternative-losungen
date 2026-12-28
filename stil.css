@@ -221,20 +221,20 @@ nav button {height:auto;min-height:40px;overflow-wrap:anywhere}
 #rueckseite {width:min(100%,850px);overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;padding:0 5px;
   display:flex;flex-direction:column;align-items:center}
 #rueckseite>* {flex-shrink:0}
-.gebetsteil {display:contents}
+.frageteil {display:contents}
 #rueckseite h1 {margin:0 auto}
 #rueckseite .auswahl-text {margin-bottom:auto}
 #rueckseite #lied {margin-top:auto}
-#motiv,#gebetstitel {font:600 14px/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--akzent)}
+#motiv,#fragetitel {font:600 14px/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--akzent)}
 #lehrtext {font-size:clamp(27px,2.7vw,44px);max-width:23em;letter-spacing:-.012em;line-height:1.28}
 #lehrtext.lang {font-size:clamp(22px,2.15vw,34px)}
 #lehrstelle {margin:3px 0 0;color:var(--sekundaer);font-size:14px;max-width:100%;min-height:32px}
 #lehrstelle svg,#lied svg:last-child {width:15px}
 #lehrstelle:not([href]) {cursor:default}
 #lehrstelle[href]:hover,#lied:hover {text-decoration:underline;text-underline-offset:4px}
-#gebetstitel {display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;margin:8px auto 3px}
-#gebetstitel::before,#gebetstitel::after {content:"";height:1px;width:44px;background:var(--orange)}
-#gebet {font:italic 420 clamp(19px,1.65vw,25px)/1.4 Georgia,serif;max-width:30em;margin:0 auto;text-wrap:balance}
+#fragetitel {display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;margin:8px auto 3px}
+#fragetitel::before,#fragetitel::after {content:"";height:1px;width:44px;background:var(--orange)}
+#frage {font:italic 420 clamp(19px,1.65vw,25px)/1.4 Georgia,serif;max-width:30em;margin:0 auto;text-wrap:balance}
 #lied {color:var(--akzent);margin-top:3px;padding:5px 0;min-height:42px;font-weight:600;max-width:100%}
 .auswahl-text {display:inline-flex;gap:clamp(15px,3vw,30px);margin-top:0;border-bottom:1px solid var(--linie)}
 .auswahl-text button {color:var(--sekundaer);font-size:clamp(13px,3.8vw,15px);min-height:42px;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -300,7 +300,7 @@ nav button {height:auto;min-height:40px;overflow-wrap:anywhere}
   #motiv {font-size:12px}
   #lehrtext {font-size:clamp(23px,6.6vw,32px)}
   #lehrtext.lang {font-size:clamp(20px,5.5vw,25px)}
-  #gebet {font-size:19px}
+  #frage {font-size:19px}
   #lied {font-size:15px}
   #lehrstelle {font-size:13px}
 }
@@ -308,9 +308,72 @@ nav button {height:auto;min-height:40px;overflow-wrap:anywhere}
 .messung h1 {font-size:clamp(16px,3vw,24px)}
 @media(max-height:820px), (max-width:530px) {
   #rueckseite #motiv {margin:4px auto;font-size:12px}
-  #gebetstitel {margin:4px auto}
-  #gebet {font-size:17px}
+  #fragetitel {margin:4px auto}
+  #frage {font-size:17px}
   #lehrstelle {min-height:24px}
   #lied {min-height:34px}
   .auswahl-text button {min-height:36px}
 }
+
+/* Der gezogene Vers bleibt die Überschrift. Die Nummern gehören zur Typografie. */
+#satz {margin:auto;min-width:0;max-width:100%;flex:none}
+.zusatz {
+  font:400 clamp(16px,1.42vw,20px)/1.31 Georgia,serif;
+  color:var(--sekundaer);hyphens:auto;overflow-wrap:anywhere;text-wrap:pretty;
+  max-width:46em;margin-inline:auto
+}
+#davor {margin-bottom:9px}
+#danach {margin-top:9px}
+[data-nr]::before {
+  content:attr(data-nr);font:650 .65em/0 system-ui,sans-serif;
+  vertical-align:super;color:var(--akzent);margin-inline-end:.28em
+}
+#vers[data-nr]::before {font-size:clamp(12px,.48em,18px)}
+#satz.kurz :is(.zusatz,#fussnote),#satz.kurz #vers::before {display:none}
+#ganz {
+  font-size:14px;min-height:32px;flex:none;margin:5px auto 0;color:var(--akzent);
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px
+}
+#lesung {width:min(94vw,740px);padding:clamp(20px,4vw,48px)}
+#lesung h2 {font-size:clamp(21px,4vw,29px);line-height:1.4}
+#lesetext {clear:both}
+:is(#lesetext,#nachbarn) p {
+  font:400 clamp(18px,2vw,21px)/1.5 Georgia,serif;
+  color:var(--sekundaer);hyphens:auto;overflow-wrap:anywhere
+}
+:is(#lesetext,#nachbarn) .gezogen {
+  color:var(--tinte);font-size:clamp(23px,3vw,28px);line-height:1.35;
+  padding-inline-start:16px;border-inline-start:2px solid var(--orange);margin-block:20px
+}
+:is(#lesetext,#nachbarn) .gezogen::before {
+  content:"Gezogen · Vers " attr(data-nr);display:block;font:650 13px/1.5 system-ui,sans-serif;
+  margin-bottom:5px;letter-spacing:.07em;text-transform:uppercase
+}
+button.wort {
+  display:inline;letter-spacing:inherit;text-align:inherit;
+  text-decoration:underline dotted var(--akzent) 1px;text-underline-offset:.14em;
+  border-radius:3px;white-space:normal;overflow-wrap:anywhere
+}
+button.wort:hover {background:var(--hover)}
+#satz:not(.kurz):has(#fussnote:not([hidden])) button.wort::after,#fussnote::before {
+  content:"*";font:600 .65em/0 Georgia,serif;vertical-align:super;color:var(--akzent)
+}
+#fussnote {color:var(--sekundaer);font-size:clamp(14px,1.4vw,16px);font-weight:450;margin-top:12px;text-wrap:balance}
+#fussnote::before {margin-right:4px;font-size:1em;vertical-align:baseline}
+#erklaerung {width:min(88vw,430px);padding:26px 30px}
+#begriff {color:var(--akzent);font-size:27px;margin:2px 0 7px;overflow-wrap:anywhere}
+#sinn {font-size:18px;line-height:1.45;margin:0}
+@media(max-width:530px) {
+  .zusatz {line-height:1.24}
+  #davor {margin-bottom:6px}
+  #danach {margin-top:6px}
+  #ganz {font-size:13px}
+}
+#kontext {margin-inline-start:.55em;font-weight:600;min-height:24px;text-decoration:underline dotted;text-underline-offset:4px}
+#kontext::before {content:"·";font-weight:500;color:var(--sekundaer);display:inline-block}
+#umfeld {width:min(94vw,680px);padding:clamp(22px,4vw,40px)}
+#umfeld-art,#umfeld h3 {color:var(--akzent);font:650 13px/1.5 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#umfeld h2 {margin-top:5px;margin-bottom:12px;font-size:clamp(25px,4vw,34px)}
+#umfeld h3 {padding-top:18px;border-top:1px solid var(--linie)}
+#einordnung {clear:both;font-size:clamp(16px,2vw,18px);line-height:1.55}
+#jojachin {font-size:14px;color:var(--akzent);margin-top:10px;text-decoration:underline;text-underline-offset:3px}
