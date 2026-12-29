@@ -33,9 +33,9 @@ svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stro
 .kreis {width:40px;height:40px;border:1px solid var(--linie);border-radius:50%;flex:none}
 .kreis:hover {background:var(--hover);border-color:var(--akzent)}
 .links svg {transform:rotate(180deg)}
-body {background:radial-gradient(ellipse at 50% 34%,var(--papier),#efe6d6)}
+body {background:var(--papier)}
 [data-modus=nacht] body {background:radial-gradient(ellipse at 50% 34%,#20304a,#091322)}
-.blatt {min-height:100svh;display:flex;flex-direction:column}
+.blatt {position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column}
 [data-modus=nacht] .landschaft {filter:brightness(.78) saturate(.76);mask-image:linear-gradient(transparent 8%,#0002 45%,#000b 74%,#000 100%)}
 [data-modus=nacht] .marke img {filter:brightness(0) invert(94%)}
 header {display:flex;align-items:center;gap:clamp(20px,3vw,54px);padding:clamp(24px,3.8vh,48px) 5.2vw 0}
@@ -47,26 +47,24 @@ nav [aria-current=page]::after {content:"";position:absolute;bottom:0;height:2px
 .original svg,.linksammlung svg {width:16px;height:16px}
 main {display:flex;flex:1;align-items:center;flex-direction:column;text-align:center;padding:clamp(16px,3svh,32px) 4vw 32px}
 .block {
-  position:relative;width:min(100%,980px);margin-top:clamp(14px,2.4svh,26px);
-  --hoehe:clamp(546px,calc(100svh - 200px),760px);
-  --ufer:clamp(142px,calc(var(--hoehe)*.27),212px);
-  --rand:clamp(14px,3.8vw,48px);
-  --kante:color-mix(in srgb,var(--papier),#665137 32%);
-  box-shadow:0 1px var(--kante),0 4px var(--papier),0 5px var(--kante),0 8px var(--papier),0 9px var(--kante),
-    0 15px 20px -9px #45301a38,0 20px 48px -12px #50341230,0 1px 5px #40271418;
+  position:relative;width:min(100%,884px);margin-top:clamp(14px,2.4svh,26px);
+  --hoehe:clamp(410px,53svh,570px);
+  --rand:clamp(44px,6vw,80px);
+  box-shadow:0 1px 2px #332b211c,0 2px 0 -1px var(--papier),0 3px 1px -1px #66513326,
+    0 6px 12px -7px #30201321,0 14px 36px -12px #28201829;
 }
 .zettel {
   height:calc(var(--hoehe) + var(--mehr,0px));position:relative;isolation:isolate;overflow:hidden;
-  display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;
-  padding:23px var(--rand) var(--ufer);background:var(--papier);
+  display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%;justify-items:center;
+  padding:24px var(--rand) 18px;background:var(--papier);
 }
 .zettel::before {
   content:"";position:absolute;inset:0 0 auto;height:16px;
   background:linear-gradient(to bottom,#98784f0e,transparent),repeating-linear-gradient(90deg,var(--linie) 0 5px,transparent 5px 10px) left bottom / 100% 1px no-repeat;
 }
 .landschaft {
-  position:absolute;z-index:-1;bottom:0;left:0;right:0;height:calc(var(--ufer)*2.12);
-  background:url(assets/morgen.webp) center bottom / cover no-repeat;
+  position:absolute;z-index:-1;bottom:0;left:0;right:0;height:min(78svh,51vw);
+  background:url(assets/morgen.webp) center bottom / 100% 100% no-repeat;
   mask-image:linear-gradient(to bottom,transparent,#000 52%);
 }
 .datum,.aktionen,.monatswahl {display:flex;align-items:center;justify-content:center}
@@ -115,7 +113,7 @@ textarea {width:100%;font:inherit;background:var(--papier);color:inherit;padding
 
 @media(max-width:820px) {
   main {padding:12px 3.2vw 26px}
-  .block {--hoehe:clamp(495px,calc(100svh - 216px),750px);--ufer:clamp(112px,calc(var(--hoehe)*.23),165px)}
+  .block {--hoehe:clamp(438px,57svh,540px);--rand:32px}
   header {flex-wrap:wrap;gap:15px;padding:20px 6vw 0}
   .marke {font-size:clamp(18px,5.5vw,25px);gap:9px}
   .marke img {width:37px;height:auto}
@@ -135,8 +133,8 @@ textarea {width:100%;font:inherit;background:var(--papier);color:inherit;padding
   h2 {font-size:28px}
 }
 @media(max-width:530px) {
-  .block {--rand:12px;--ufer:clamp(105px,calc(var(--hoehe)*.26),176px)}
-  .landschaft {background-image:url(assets/mobil.webp);background-size:100% 100%}
+  .block {--rand:29px}
+  .landschaft {background-image:url(assets/mobil.webp);height:min(98vw,53svh)}
   .aktionen {gap:1px;font-size:13px}
   .aktionen>* {padding:0 7px}
   .aktionen a {padding:0 8px}
@@ -146,12 +144,12 @@ textarea {width:100%;font:inherit;background:var(--papier);color:inherit;padding
   .aktionen {font-size:12px}
   .aktionen>* {padding:0 4px;gap:4px}
   .aktionen a {padding:0 5px}
-  .block {--rand:8px}
+  .block {--rand:26px}
 }
 @media(max-width:820px) and (max-height:700px) {
   header {padding-top:12px;gap:6px}
   main {padding-top:6px}
-  .block {--hoehe:clamp(425px,calc(100svh - 196px),506px);--ufer:90px;margin-top:8px}
+  .block {--hoehe:clamp(398px,calc(100svh - 208px),456px);margin-top:8px}
   .zettel {padding-top:18px}
   .zitat {font-size:46px;margin:0 auto 6px}
   #quelle {margin:4px auto;font-size:12px}
@@ -213,33 +211,25 @@ nav button {height:auto;min-height:40px;overflow-wrap:anywhere}
 }
 
 /* Die Rückseite sitzt auf demselben Kalenderblatt. */
-#wenden {margin-top:7px;min-height:42px;width:min(100%,218px);padding:8px 12px;font-size:15px;line-height:1.35;
-  border-radius:24px;color:var(--papier);background:var(--tinte);font-weight:600;gap:10px}
-#wenden svg {width:18px}
-#wenden:hover {background:var(--akzent);color:var(--papier)}
-.umgedreht #wenden svg {transform:scaleX(-1)}
-#rueckseite {width:min(100%,850px);overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;padding:0 5px;
+#rueckseite {justify-content:safe center;width:min(100%,850px);overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;padding:0 5px;
   display:flex;flex-direction:column;align-items:center}
 #rueckseite>* {flex-shrink:0}
-.frageteil {display:contents}
 #rueckseite h1 {margin:0 auto}
-#rueckseite .auswahl-text {margin-bottom:auto}
-#rueckseite #lied {margin-top:auto}
-#motiv,#fragetitel {font:600 14px/1.5 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--akzent)}
-#lehrtext {font-size:clamp(27px,2.7vw,44px);max-width:23em;letter-spacing:-.012em;line-height:1.28}
+#lehrtext {font-size:clamp(25px,2.7vw,36px);max-width:23em;letter-spacing:-.012em;line-height:1.28}
 #lehrtext.lang {font-size:clamp(22px,2.15vw,34px)}
-#lehrstelle {margin:3px 0 0;color:var(--sekundaer);font-size:14px;max-width:100%;min-height:32px}
+#lehrstelle {margin:10px 0 0;color:var(--sekundaer);font-size:14px;max-width:100%;min-height:26px}
 #lehrstelle svg,#lied svg:last-child {width:15px}
 #lehrstelle:not([href]) {cursor:default}
 #lehrstelle[href]:hover,#lied:hover {text-decoration:underline;text-underline-offset:4px}
-#fragetitel {display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;margin:8px auto 3px}
-#fragetitel::before,#fragetitel::after {content:"";height:1px;width:44px;background:var(--orange)}
 #frage {font:italic 420 clamp(19px,1.65vw,25px)/1.4 Georgia,serif;max-width:30em;margin:0 auto;text-wrap:balance}
-#lied {color:var(--akzent);margin-top:3px;padding:5px 0;min-height:42px;font-weight:600;max-width:100%}
-.auswahl-text {display:inline-flex;gap:clamp(15px,3vw,30px);margin-top:0;border-bottom:1px solid var(--linie)}
-.auswahl-text button {color:var(--sekundaer);font-size:clamp(13px,3.8vw,15px);min-height:42px;border-bottom:2px solid transparent;margin-bottom:-1px}
-.auswahl-text button[aria-pressed=true] {border-color:var(--orange);color:var(--tinte);font-weight:650}
-#rueckseite #motiv {margin:8px auto 4px}
+#frage::before {display:block;content:"";width:48px;height:1px;background:var(--orange);margin:14px auto}
+#lied {color:var(--akzent);padding:4px 0;min-height:44px;font-weight:600;max-width:100%;
+  line-height:1.25;font-size:15px;text-wrap:balance;margin-top:8px}
+#lied span {overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.aktionen {margin-top:6px}
+.umgedreht .aktionen {position:absolute;left:var(--rand);bottom:18px;gap:0}
+.umgedreht .aktionen button {width:44px;padding:0}
+.umgedreht .aktionen span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .literatur #lehrtext,#originaltext p {white-space:pre-line}
 #originaltext {color:var(--sekundaer);font-size:13px;margin:2px auto;max-width:38em}
 #originaltext summary {cursor:pointer;padding:5px}
@@ -293,11 +283,7 @@ nav button {height:auto;min-height:40px;overflow-wrap:anywhere}
   50% {animation-timing-function:cubic-bezier(.28,.44,.58,1);transform:translateX(calc(50% - var(--versatz)*.5)) skewX(atan(.18)) scaleX(-.5) translateX(-50%)}
   100% {transform:translateX(100%) skewX(atan(.18)) scaleX(-.01) translateX(-50%)}
 }
-@media(max-height:820px) {
-  #wenden {margin-top:6px;min-height:38px;font-size:14px}
-}
 @media(max-width:720px) {
-  #motiv {font-size:12px}
   #lehrtext {font-size:clamp(23px,6.6vw,32px)}
   #lehrtext.lang {font-size:clamp(20px,5.5vw,25px)}
   #frage {font-size:19px}
@@ -307,12 +293,9 @@ nav button {height:auto;min-height:40px;overflow-wrap:anywhere}
 .messung {position:absolute;visibility:hidden;inset:0 var(--rand);overflow:hidden;pointer-events:none}
 .messung h1 {font-size:clamp(16px,3vw,24px)}
 @media(max-height:820px), (max-width:530px) {
-  #rueckseite #motiv {margin:4px auto;font-size:12px}
-  #fragetitel {margin:4px auto}
   #frage {font-size:17px}
   #lehrstelle {min-height:24px}
   #lied {min-height:34px}
-  .auswahl-text button {min-height:36px}
 }
 
 /* Der gezogene Vers bleibt die Überschrift. Die Nummern gehören zur Typografie. */
@@ -377,3 +360,95 @@ button.wort:hover {background:var(--hover)}
 #umfeld h3 {padding-top:18px;border-top:1px solid var(--linie)}
 #einordnung {clear:both;font-size:clamp(16px,2vw,18px);line-height:1.55}
 #jojachin {font-size:14px;color:var(--akzent);margin-top:10px;text-decoration:underline;text-underline-offset:3px}
+
+/* Datumspfeile wechseln Tage. Die umgeschlagene Ecke wendet das Blatt. */
+.kante {
+  position:absolute;inset-block:14px 0;width:calc(var(--rand) - 5px);
+  color:var(--akzent);outline-offset:-4px;touch-action:manipulation;
+  --falz-hell:#fffdf6;--falz-mitte:#f6dfbe;--falz-rand:#cea175;--papier-darunter:#ebd5b6;
+}
+[data-modus=nacht] .kante {
+  --falz-hell:#536581;--falz-mitte:#384d68;--falz-rand:#26374f;--papier-darunter:#0a1325;
+}
+.kante.linksrum {left:0}
+.kante.rechtsrum {right:0}
+.wendehinweis {
+  position:absolute;right:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;
+  gap:7px;min-height:56px;width:202px;padding-right:76px;
+  font-size:14px;line-height:1.2;font-weight:600;white-space:nowrap;
+}
+.wendehinweis svg {width:23px;height:23px;stroke-width:1.75;transition:transform .22s}
+.rechtsrum svg {opacity:.85}
+.kante:focus-visible {outline:none}
+.linksrum:focus-visible,.rechtsrum:focus-visible .wendehinweis {outline:2px solid currentColor;outline-offset:-4px}
+.kante:is(:hover,:focus-visible) .wendehinweis {text-decoration:underline;text-underline-offset:4px}
+.linksrum:is(:hover,:focus-visible) {background:linear-gradient(90deg,var(--hover),transparent)}
+.rechtsrum:is(:hover,:focus-visible) svg {transform:rotate(-18deg);opacity:1}
+.papierecke {
+  position:absolute;right:0;bottom:0;width:60px;height:60px;
+  transform-origin:bottom right;transition:transform .24s ease;
+  background:linear-gradient(135deg,transparent 49.8%,var(--papier-darunter) 50%,var(--papier) 96%);
+  filter:drop-shadow(-2px -2px 3px #46321e25)
+}
+.papierecke::after {
+  content:"";position:absolute;inset:0;
+  clip-path:polygon(0 100%,4% 80%,6% 60%,6% 39%,3% 15%,4% 10%,8% 7%,14% 6%,37% 9%,61% 8%,82% 5%,100% 0);
+  background:linear-gradient(135deg,var(--falz-mitte) 0%,var(--falz-hell) 24%,var(--falz-mitte) 45%,var(--falz-rand) 50%);
+}
+.linksrum .papierecke {left:0;right:auto;transform-origin:bottom left;transform:translateX(100%) scaleX(-1);
+  width:24px;height:24px;opacity:.72}
+.linksrum:is(:hover,:focus-visible) .papierecke {width:44px;height:44px;opacity:1}
+.rechtsrum:is(:hover,:focus-visible) .papierecke {transform:scale(1.12)}
+.rechtsrum:active .papierecke {transform:scale(.92)}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes lupfen {0%,100% {transform:scale(1)} 52% {transform:scale(1.15)}}
+  .rechtsrum .papierecke {animation:lupfen 1.15s ease-in-out .75s 1}
+}
+
+.wendehinweis {white-space:normal;overflow-wrap:anywhere;text-align:right}
+#meldung {z-index:3}
+@media(min-width:981px) {
+  #lied,.aktionen {max-width:calc(100% - 432px + 2 * var(--rand))}
+}
+@media(max-width:980px) {
+  .zettel {padding-bottom:54px}
+  .wendehinweis {width:174px;min-height:48px;padding-right:60px;font-size:13px;gap:5px}
+  .wendehinweis svg {width:19px;height:19px}
+  .papierecke {width:50px;height:50px}
+  .umgedreht .aktionen {bottom:2px}
+  #lied {font-size:14px}
+}
+@media(max-width:530px) {
+  .kante {width:calc(var(--rand) - 2px)}
+  .aktionen {flex-wrap:nowrap}
+  .aktionen>* {font-size:0;gap:0;padding:0;min-width:42px}
+  .aktionen a {font-size:12px;padding:0 8px;gap:4px}
+  .aktionen svg {width:18px}
+  .aktionen span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .umgedreht .aktionen {left:var(--rand)}
+  #frage::before {margin:9px auto}
+  #lehrstelle {margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.papierecke,.kante svg {transition:none}}
+#lehrtext[lang=en] {line-height:1.16;hyphens:manual}
+#uebertragung {
+  margin:12px auto 0;
+  color:var(--sekundaer);
+  font:400 clamp(17px,1.7vw,22px)/1.28 Georgia,serif;
+  max-width:32em;text-wrap:balance;white-space:pre-line;hyphens:auto;
+}
+#lehrtext[lang=en] ~ #lehrstelle {margin-top:7px}
+#lehrtext[lang=en] ~ #frage::before {margin:9px auto 11px}
+@media(max-width:720px){
+  #uebertragung {font-size:clamp(15px,4vw,17px);margin-top:9px;line-height:1.2}
+  #lehrtext[lang=en] ~ #frage {font-size:17px;line-height:1.18}
+  #lehrtext[lang=en] ~ #lehrstelle {line-height:1.24;min-height:18px}
+}
+@media(max-width:420px) {
+  #lehrtext[lang=en],#uebertragung {white-space:normal}
+}
+@media(max-width:365px) {
+  #uebertragung {font-size:14px;margin-top:7px}
+  #lehrtext[lang=en] ~ #frage {font-size:16px}
+  #lehrtext[lang=en] ~ #frage::before {margin:7px auto}
+}

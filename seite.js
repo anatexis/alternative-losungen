@@ -36,6 +36,8 @@ function uebersetzen() {
   $('.original').firstChild.textContent = ui[19];
   $('#kopieren').lastChild.textContent = $('#k-titel').textContent = ui[5];
   $('#teilen').lastChild.textContent = ui[6];
+  $('#kopieren').title = ui[5];
+  $('#teilen').title = ui[6];
   beschriftung('textarea',ui[5]);
   $('#s-titel').textContent = ui[8];
   $('#sprache span').textContent = code.toUpperCase();
@@ -171,7 +173,7 @@ let monat;
 let timer;
 
 const wendenTexte = {
-  de:['Blatt wenden','Zur Tageslosung'], en:['Reading & hymn','Daily text'],
+  de:['Blatt wenden','Zur Losung'], en:['Turn page','Daily text'],
   ar:['قراءة وترنيمة','آية اليوم'], my:['ကျမ်းချက်နှင့်ဓမ္မသီချင်း','နေ့စဉ်ကျမ်းချက်'],
   zh:['经文与诗歌','今日经文'], da:['Tekst og salme','Dagens ord'],
   fa:['متن و سرود','آیۀ امروز'], fi:['Teksti ja virsi','Päivän sana'],
@@ -191,70 +193,67 @@ const mitLehrtext = new Set(Object.keys(wendenTexte).filter(id => id !== 'de' &&
 let hinten = false;
 
 function rueckseite(vers) {
-  const id = andacht.tage[tag];
-  const params = new URL(location.href).searchParams;
-  hinten = !!(vers && id && params.get('seite') === '2');
-  $('#wenden').hidden = !vers || !id;
+  const eintrag = tagesplan.tage[tag];
+  const verfuegbar = !!(vers && eintrag);
+  hinten = verfuegbar && new URL(location.href).searchParams.get('seite') === '2';
+  $('#wenden').hidden = $('.linksrum').hidden = !verfuegbar;
   $('#vorderseite').hidden = hinten;
-  $('#rueckseite').hidden = !hinten;
+  $('#rueckseite').hidden = $('#lied').hidden = !hinten;
   $('main').classList.toggle('umgedreht', hinten);
   const label = (wendenTexte[code] || wendenTexte.en)[Number(hinten)];
-  $('#wenden span').textContent = label + (!hinten && !mitLehrtext.has(code) && code !== 'de' ? ' · DE' : '');
+  $('.wendehinweis span').textContent = label;
+  beschriftung('.linksrum',code === 'de' ? label + ' · linker Rand' : label);
   if (!hinten) return;
 
-  const literatur = (params.get('text') || (code === 'de' ? 'literatur' : 'andacht')) === 'literatur';
-  $('#literatur').setAttribute('aria-pressed', String(literatur));
-  $('#bibel').setAttribute('aria-pressed', String(!literatur));
-  $('#literatur').textContent = code === 'de' ? 'Zum Nachdenken' : 'Literatur · DE';
-  $('#rueckseite').classList.toggle('literatur',literatur);
-  const inhalt = literatur ? stimmen : andacht;
-  const m = inhalt.motive[id];
-  const lied = inhalt.lieder[m.lied];
+  $('#kapitel').hidden = true;
+  const {literatur,lesung,musik} = eintrag;
+  const m = lesung ? andacht.motive[lesung] : stimmen.motive[literatur] || tagesplan.texte[literatur];
+  $('#rueckseite').classList.toggle('literatur',!!literatur);
   let {text,quelle,url} = m;
   let spracheText = 'de';
-  let titel = m.titel;
-  if (!literatur) {
-    const lesung = lehrtexte[code]?.[m.ref];
-    const [stelle,wortlaut] = lesung || [m.stelle,m.text];
+  let titel = m.quelle;
+  if (lesung) {
+    const uebersetzt = lehrtexte[code]?.[m.ref];
+    const [stelle,wortlaut] = uebersetzt || [m.stelle,m.text];
     text = wortlaut;
     titel = stelle;
-    if (lesung) spracheText = code;
-    quelle = stelle + ' · ' + (lesung ? sprache.ausgabe : 'Luther 1912');
+    if (uebersetzt) spracheText = code;
+    quelle = stelle + ' · ' + (uebersetzt ? sprache.ausgabe : 'Luther 1912');
     const [buch,kap] = m.ref.split('.');
-    const ausgabe = lesung ? sprache.ebible : 'deu1912';
+    const ausgabe = uebersetzt ? sprache.ebible : 'deu1912';
     if (ausgabe) url = 'https://ebible.org/' + ausgabe + '/' + buch + kap.padStart(2,'0') + '.htm';
   }
-  $('#motiv').textContent = m.titel;
-  $('#lehrtext').lang = $('#lehrstelle').lang = spracheText;
+  const englisch = m.sprache === 'en' && !!m.original;
+  $('#uebertragung').hidden = !englisch;
+  $('#uebertragung').textContent = englisch ? text : '';
+  if (englisch) {
+    text = m.original;
+    spracheText = 'en';
+  }
+  $('#lehrtext').lang = spracheText;
+  $('#lehrstelle').lang = englisch ? 'de' : spracheText;
   $('#lehrtext').textContent = text;
   $('#lehrtext').classList.toggle('lang',text.length > 155 || (literatur && (text.length > 100 || text.includes('\n'))));
   $('#lehrstelle bdi').textContent = quelle;
   $('#lehrstelle svg').toggleAttribute('hidden', !url);
   if (url) $('#lehrstelle').href = url;
   else $('#lehrstelle').removeAttribute('href');
-  $('#originaltext').hidden = !m.original;
+  $('#originaltext').hidden = englisch || !m.original;
   $('#originaltext').open = false;
-  $('#originaltext summary').textContent = 'Eigene Übersetzung · Originaltext';
   $('#originaltext p').textContent = m.original || '';
   $('#originaltext p').lang = m.sprache || 'de';
-  $('#fragetitel').textContent = code === 'de' ? 'Eine Frage' : 'Eine Frage · Deutsch';
   $('#frage').textContent = m.frage;
-  $('#lied span').textContent = lied.titel;
-  $('#lied').href = lied.wiki ? 'https://de.wikisource.org/wiki/' + lied.pfad
-    : 'https://www.lieder-archiv.de/' + lied.pfad + '-notenblatt_' + m.lied + '.html';
+  const lied = $('#lied');
+  const name = musik.titel + ' · ' + musik.artist;
+  const kurz = musik.titel.replace(/ - (?:\d{4} |Remaster|Instrumental|Live |Aus '|Der offizielle).*$/i,'')
+    .replace(/ \((?:feat\.|with |Arr\.).*$/i,'');
+  $('#lied span').textContent = kurz + ' · ' + (name.length > 56 ? musik.artist.split(';')[0] : musik.artist);
+  lied.title = name + ' · Spotify';
+  beschriftung('#lied',lied.title);
+  lied.href = 'https://open.spotify.com/track/' + musik.id;
   $('#kopieren').hidden = $('#teilen').hidden = false;
   document.title = titel + ' · ' + document.title;
 }
-
-function textWaehlen(art) {
-  const url = new URL(location.href);
-  url.searchParams.set('text',art);
-  try { history.replaceState(null, '', url); }
-  catch { location.assign(url); return; }
-  zeigeTag();
-}
-$('#literatur').onclick = () => textWaehlen('literatur');
-$('#bibel').onclick = () => textWaehlen('andacht');
 
 // Die längsten Texte der gewählten Ausgabe bestimmen einen gemeinsamen Zuschlag.
 // Die Messung erfolgt nur beim Laden und bei Größenänderungen, nie beim Blättern.
@@ -489,7 +488,7 @@ function schriftAnpassen() {
 }
 
 let wendeAnimation;
-function umdrehen() {
+function umdrehen(vonLinks = hinten) {
   const url = new URL(location.href);
   if (hinten) url.searchParams.delete('seite');
   else url.searchParams.set('seite', '2');
@@ -498,7 +497,7 @@ function umdrehen() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return zeigeTag();
   const root = document.documentElement;
   root.style.setProperty('--versatz', $('.zettel').offsetHeight * .18 + 'px');
-  root.dataset.wende = hinten ? 'zurueck' : 'vor';
+  root.dataset.wende = vonLinks ? 'zurueck' : 'vor';
   if (document.startViewTransition) {
     const film = document.startViewTransition(zeigeTag);
     wendeAnimation = film;
@@ -520,7 +519,8 @@ function umdrehen() {
     }, {once:true});
   }
 }
-$('#wenden').onclick = umdrehen;
+$('#wenden').onclick = () => umdrehen(false);
+$('.linksrum').onclick = () => umdrehen(true);
 window.addEventListener('keydown', event => {
   if (event.key === 'Escape' && hinten && !$('dialog[open]')) umdrehen();
 });
@@ -577,6 +577,7 @@ function wechseln(datum) {
   $('#auswahl').close();
   const url = adresse(datum === aktuell ? null : datum);
   url.searchParams.delete('seite');
+  url.searchParams.delete('text');
   if (location.href !== url.href) {
     try { history.pushState(null, '', url); }
     catch { location.assign(url); return; }
@@ -654,7 +655,8 @@ $('#modus').onclick = () => {
 function versText() {
   if (hinten) {
     const quelle = [$('#lehrstelle').textContent];
-    if (!$('#originaltext').hidden) quelle.push('Eigene Übersetzung');
+    if (!$('#uebertragung').hidden) quelle.unshift($('#uebertragung').textContent);
+    if (!$('#originaltext').hidden || !$('#uebertragung').hidden) quelle.push('Eigene Übersetzung');
     if ($('#rueckseite').classList.contains('literatur') && $('#lehrstelle').href) quelle.push($('#lehrstelle').href);
     return [$('#lehrtext').textContent, ...quelle, '', $('#frage').textContent,
       '', $('#lied').textContent, $('#lied').href].join('\n');

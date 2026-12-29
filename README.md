@@ -1,16 +1,18 @@
 # Alternative Losungen
 
-[Heute lesen](https://anatexis.github.io/alternative-losungen/) · [Zum Nachdenken](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2&text=literatur) · [Sprache wählen](https://anatexis.github.io/alternative-losungen/#sprachen)
+[Heute lesen](https://anatexis.github.io/alternative-losungen/) · [Blatt wenden](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2) · [Sprache wählen](https://anatexis.github.io/alternative-losungen/#sprachen)
 
-Ein digitaler Abreißkalender für 2026 und 2027. Wer das Blatt wendet, findet ein Stück Literatur oder eine Beobachtung aus der Naturwissenschaft, dazu eine Frage und einen Liedvorschlag. Manchmal widerspricht der Text dem ausgelosten Bibelvers auf der Vorderseite.
+Ein digitaler Abreißkalender für 2026 und 2027. Vorn steht ein ausgeloster Bibelvers. Auf der Rückseite findest du jeden Tag einen anderen Text, eine offene Frage und ein Lied. Die Auswahl reicht von Gedichten und Erzählungen über Philosophie und Naturwissenschaft bis zum Neuen Testament.
 
-Am [20. Dezember](https://anatexis.github.io/alternative-losungen/?tag=2026-12-20&lang=de&seite=2&text=literatur) etwa fürchtet sich Abram bei Sonnenuntergang. Auf der Rückseite wird es in Goethes Gedicht *Ein Gleiches* ganz still.
+Am [28. Dezember 2026](https://anatexis.github.io/alternative-losungen/?tag=2026-12-28&lang=de&seite=2) geht es bei Marie von Ebner-Eschenbach ums Streiten und Ausweichen. Dazu läuft, wenn du magst, *You* von L’aupaire auf Spotify.
 
-> Wann beruhigt dich die Stille, wann macht sie dir Angst?
+> Welchem Gespräch gehst du so höflich wie möglich aus dem Weg?
 
 ## Blättern und weiterlesen
 
-- **Blatt wenden** öffnet auf Deutsch „Zum Nachdenken“. Zu jedem der 93 Motive gibt es einen Textauszug, eine offene Frage und einen Liedvorschlag. Der Werktitel führt zur Quelle. Bei eigenen Übersetzungen kannst du das Original aufklappen.
+- **Tippe auf einen der beiden Blattränder**, um das Blatt zu wenden. Mit der Escape-Taste kommst du ebenfalls zur Vorderseite zurück.
+- **Der Werktitel** führt zur Quelle. Bei englischen Texten steht die deutsche Übersetzung direkt darunter. Bei anderen Übersetzungen kannst du das Original aufklappen.
+- **Die Note** öffnet das Lied des Tages auf Spotify. Die Seite selbst lädt keine Musik und bindet keinen Player ein.
 - **Kontext** zeigt auf Deutsch die benachbarten Verse und eine kurze Einordnung. Tippe auf gepunktet unterstrichene Wörter, um ihre Bedeutung nachzuschlagen. Für längere Passagen gibt es die Schaltfläche „Ganzen Satz lesen“.
 - **Mit den Pfeiltasten** blätterst du tageweise. Über das Datum springst du zu einem früheren Blatt. Der Kalender reicht bis heute nach Berliner Zeit. Links in die Zukunft öffnen das heutige Blatt. Die Jahresdateien sind vollständig einsehbar.
 
@@ -18,7 +20,7 @@ Am [20. Dezember](https://anatexis.github.io/alternative-losungen/?tag=2026-12-2
 
 Die 730 Verse stammen aus einer eigenen Ziehung, unabhängig von den [Herrnhuter Losungen](https://www.losungen.de/). Die deutsche Ausgabe verwendet Luther 1912 und verlinkt auf Luther 2017.
 
-Auf der Rückseite kannst du auch [Neues Testament](https://anatexis.github.io/alternative-losungen/?lang=de&seite=2&text=andacht) wählen. In anderen Sprachen öffnet sich diese Ansicht zuerst. Der zweite Vers ist in 27 Sprachen verfügbar, sonst erscheint er auf Deutsch. Fragen und Liedvorschläge sind deutsch. Die Note führt zum [Lieder-Archiv](https://www.lieder-archiv.de/) oder zu [Wikisource](https://de.wikisource.org/). Die Seite bindet keine Liedtexte oder Aufnahmen ein.
+Die Fragen stehen auf Deutsch. An Tagen mit einem Vers aus dem Neuen Testament ist dieser in 27 Sprachen verfügbar. In den übrigen Sprachansichten erscheint er auf Deutsch.
 
 Die [Sprachauswahl](https://anatexis.github.io/alternative-losungen/#sprachen) umfasst 91 Einträge. 28 Ausgaben sind direkt auf der Seite lesbar. Die übrigen Einträge führen zu externen Ausgaben oder Sammlungen. Verszählung und Umfang können abweichen. Über den Namen der Ausgabe gelangst du zu den Quellenangaben.
 
